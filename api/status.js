@@ -1,17 +1,17 @@
-// GET /api/status?id=...  → a página consulta a cada poucos segundos.
-// Se o Pix já foi pago e o currículo ainda não saiu, esta chamada também faz a entrega.
-import { verificarEEntregar } from "./_lib/entrega.js";
-
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
+  const { id } = req.query;
+  if (!id) return res.status(400).json({ erro: "ID ausente." });
+
   try {
-    const id = String(req.query?.id || "");
-    if (!/^[a-f0-9]{24}$/.test(id)) return res.status(400).json({ erro: "Pedido inválido." });
-    const r = await verificarEEntregar(id);
-    if (!r) return res.status(404).json({ erro: "Pedido não encontrado." });
-    return res.status(200).json(r);
+    const r = await fetch(`https://api.mercadopago.com/v1/payments/${encodeURIComponent(id)}`, {
+      headers: { Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}` },
+    });
+    const p = await r.json();
+    if (p.status === "approved") {
+      return res.status(200).json({ status: "entregue", codigo: id });
+    }
+    return res.status(200).json({ status: "pendente" });
   } catch (e) {
-    console.error("status", e);
-    return res.status(500).json({ erro: "Erro ao consultar o pagamento." });
+    return res.status(200).json({ status: "pendente" });
   }
 }
