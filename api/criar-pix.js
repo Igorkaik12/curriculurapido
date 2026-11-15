@@ -1,41 +1,53 @@
-// POST /api/criar-pix  → cria o pedido e devolve o QR Code Pix. Não pede cadastro.
 import crypto from "node:crypto";
-import { MODELOS, cpfValido, limparDados, telefoneBR } from "./_lib/modelos.js";
-import { criarPix } from "./_lib/mp.js";
-import { salvarPedido } from "./_lib/redis.js";
+
+const MODELOS = [
+  { nome: "Primeiro Emprego", preco: 5.99 },
+  { nome: "Jovem Aprendiz", preco: 6.99 },
+  { nome: "Corporativo", preco: 7.99 },
+  { nome: "Criativo", preco: 8.49 },
+  { nome: "Moderno", preco: 9.49 },
+  { nome: "Primeiro Emprego Clássico", preco: 9.99 },
+];
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido." });
   try {
-    const b = req.body || {};
-    const modelo = Number(b.modelo);
-    if (!Number.isInteger(modelo) || !MODELOS[modelo]) return res.status(400).json({ erro: "Modelo inválido." });
+    const { modelo, dados, cpf } = req.body || {};
+    const item = MODELOS[Number(modelo)];
+    if (!item) return res.status(400).json({ erro: "Modelo inválido." });
 
-    const dados = limparDados(b.dados);
-    const email = dados.mail.trim();
-    const whatsapp = telefoneBR(b.whatsapp);
-    const cpf = String(b.cpf || "").replace(/\D/g, "");
+    const partes = String(dados?.nome || "Cliente").trim().split(/\s+/);
+    const mpRes = await fetch("https://api.mercadopago.com/v1/payments", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`,
+        "Content-Type": "application/json",
+        "X-Idempotency-Key": crypto.randomUUID(),
+      },
+      body: JSON.stringify({
+        transaction_amount: item.preco,
+        description: `Currículo Rápido - ${item.nome}`,
+        payment_method_id: "pix",
+        payer: {
+          email: (dados?.mail || "cliente@email.com").trim(),
+          first_name: partes[0],
+          last_name: partes.slice(1).join(" ") || partes[0],
+          identification: { type: "CPF", number: String(cpf || "").replace(/\D/g, "") },
+        },
+      }),
+    });
 
-    if (!dados.nome.trim()) return res.status(400).json({ erro: "Preencha seu nome completo." });
-    if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ erro: "Informe um e-mail válido." });
-    if (!whatsapp) return res.status(400).json({ erro: "Informe o WhatsApp com DDD." });
-    if (!cpfValido(cpf)) return res.status(400).json({ erro: "CPF inválido." });
-    if (b.aceite !== true) return res.status(400).json({ erro: "É preciso autorizar o envio pelo WhatsApp." });
+    const mpData = await mpRes.json();
+    if (!mpRes.ok) return res.status(502).json({ erro: "Erro ao gerar Pix no Mercado Pago." });
 
-    const id = crypto.randomBytes(12).toString("hex");
-    const { preco, nome } = MODELOS[modelo];
-    let pix;
-    try {
-      pix = await criarPix({ id, valor: preco, descricao: `Currículo Rápido - ${nome}`, email, nome: dados.nome, cpf });
-    } catch {
-      return res.status(502).json({ erro: "Não foi possível gerar o Pix agora. Confira o CPF e o e-mail e tente de novo." });
-    }
-
-    // O CPF não é guardado: foi só para o Mercado Pago.
-    await salvarPedido({ id, modelo, dados, email, whatsapp, paymentId: pix.paymentId, criadoEm: Date.now() });
-    return res.status(200).json({ id, valor: preco, qr_code: pix.qr_code, qr_base64: pix.qr_base64 });
+    const pix = mpData.point_of_interaction?.transaction_data;
+    return res.status(200).json({
+      id: String(mpData.id),
+      valor: item.preco,
+      qr_code: pix.qr_code,
+      qr_base64: pix.qr_code_base64 || "",
+    });
   } catch (e) {
-    console.error("criar-pix", e);
-    return res.status(500).json({ erro: "Erro interno. Tente de novo em instantes." });
+    return res.status(500).json({ erro: "Erro no servidor." });
   }
 }
