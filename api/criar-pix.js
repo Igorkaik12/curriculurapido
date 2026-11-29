@@ -1,16 +1,15 @@
 import crypto from "node:crypto";
 
-// Preço único. Para mudar o valor de todos os modelos, altere só esta linha.
-const PRECO = 5.99;
-
+// Preço de cada modelo, na mesma ordem do site (index.html).
+// Para mudar um valor, altere aqui E também no index.html.
 const MODELOS = [
-  "Primeiro Emprego",
-  "Jovem Aprendiz",
-  "Corporativo",
-  "Criativo",
-  "Moderno",
-  "Primeiro Emprego Clássico",
-].map((nome) => ({ nome, preco: PRECO }));
+  { nome: "Primeiro Emprego", preco: 5.99 },
+  { nome: "Jovem Aprendiz", preco: 6.99 },
+  { nome: "Corporativo", preco: 7.99 },
+  { nome: "Criativo", preco: 8.99 },
+  { nome: "Moderno", preco: 9.99 },
+  { nome: "Currículo Premium", preco: 12.99 },
+];
 
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido." });
