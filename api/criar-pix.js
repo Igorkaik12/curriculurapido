@@ -1,4 +1,6 @@
 import crypto from "node:crypto";
+import { temBanco } from "./_lib/banco.js";
+import { limparDados, salvarPedido, siteUrl } from "./_lib/pedidos.js";
 
 // Preço de cada modelo, na mesma ordem do site (index.html).
 // Para mudar um valor, altere aqui E também no index.html.
@@ -14,27 +16,32 @@ const MODELOS = [
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido." });
   try {
-    const { modelo, dados, cpf } = req.body || {};
+    const { modelo, dados: recebidos, cpf } = req.body || {};
     const item = MODELOS[Number(modelo)];
     if (!item) return res.status(400).json({ erro: "Modelo inválido." });
 
     const cpfNum = String(cpf || "").replace(/\D/g, "");
     if (cpfNum.length !== 11) return res.status(400).json({ erro: "CPF inválido." });
 
-    const partes = String(dados?.nome || "Cliente").trim().split(/\s+/);
+    const dados = limparDados(recebidos);
+    const codigo = crypto.randomUUID();
+    const partes = (dados.nome || "Cliente").trim().split(/\s+/);
     const mpRes = await fetch("https://api.mercadopago.com/v1/payments", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${process.env.MP_ACCESS_TOKEN}`,
         "Content-Type": "application/json",
-        "X-Idempotency-Key": crypto.randomUUID(),
+        "X-Idempotency-Key": codigo,
       },
       body: JSON.stringify({
         transaction_amount: item.preco,
         description: `Currículo Rápido - ${item.nome}`,
         payment_method_id: "pix",
+        external_reference: codigo,
+        // O Mercado Pago avisa aqui quando o Pix cai, mesmo que o cliente já tenha fechado o site.
+        notification_url: `${siteUrl()}/api/entregar?pedido=${codigo}`,
         payer: {
-          email: (dados?.mail || "cliente@email.com").trim(),
+          email: (dados.mail || "cliente@email.com").trim(),
           first_name: partes[0],
           last_name: partes.slice(1).join(" ") || partes[0],
           identification: { type: "CPF", number: cpfNum },
@@ -55,8 +62,22 @@ export default async function handler(req, res) {
       return res.status(502).json({ erro: "O Mercado Pago não devolveu o QR Code. Tente de novo." });
     }
 
+    // Sem banco (ou se ele falhar), a venda continua como antes: o cliente paga e
+    // salva o PDF na própria tela. O id numérico do pagamento indica esse caso.
+    let id = String(mpData.id);
+    if (temBanco()) {
+      try {
+        await salvarPedido(codigo, {
+          pagamento: id, modelo: Number(modelo), preco: item.preco, dados, pago: false,
+        });
+        id = codigo;
+      } catch (e) {
+        console.error("Pedido não foi salvo:", e.message);
+      }
+    }
+
     return res.status(200).json({
-      id: String(mpData.id),
+      id,
       valor: item.preco,
       qr_code: pix.qr_code,
       qr_base64: pix.qr_code_base64 || "",
