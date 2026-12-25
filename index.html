@@ -217,6 +217,8 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 .t8 .tl{margin-left:6px;border-left:2px solid #f4d4e0;padding-left:23px}.t8 .xb{position:relative;margin-bottom:15px}.t8 .xb::before{content:"";position:absolute;left:-32px;top:2px;width:10px;height:10px;border:3px solid #dd7ba3;border-radius:50%;background:#fff}
 .t8 .xh,.t8 .xh em{display:block}.t8 .xh em{color:#c9608c;font-weight:500}.t8 .xb b,.t8 .main .bl b{color:var(--d)}.t8 .main .ob .bl b{color:#333;font-weight:400}
 @media print{body{padding:0!important}#barra{display:none!important}}
+@media(max-width:899px){body[data-tela=inicio] footer{padding-bottom:calc(166px + env(safe-area-inset-bottom))}body[data-tela=modelos] footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}}
+footer .lnk{line-height:2.2;white-space:nowrap}dialog ul{padding-left:20px;margin:8px 0}dialog li{margin:6px 0}dialog p,dialog li{line-height:1.6}
 </style></head><body data-tela="inicio">
 <header><a href="#" id="casa" class="logo" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#0b4fe0'/><stop offset='1' stop-color='#0a3aa8'/></linearGradient></defs><rect width='64' height='64' rx='15' fill='url(#lg)'/><path d='M17 11h21l11 11v31H17z' fill='#fff'/><path d='M38 11v11h11z' fill='#bcd0fa'/><path d='M36 24 24 39h8l-3 11 13-17h-8z' fill='#0b4fe0'/></svg><div>Currículo <span>Rápido</span></div></a></header><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="izap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
 <main>
@@ -235,7 +237,8 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 <section class="faq"><h2>Perguntas comuns</h2>
 <details><summary>Nunca trabalhei. Serve para mim?</summary><p>Serve. Você pula a parte de experiência e o currículo destaca seus estudos, cursos e habilidades.</p></details>
 <details><summary>Quando recebo o currículo?</summary><p>Assim que o Pix for confirmado, o PDF é enviado para o seu e-mail. Na mesma tela você também pode baixar ou receber no WhatsApp.</p></details>
-<details><summary>E se eu errar alguma informação?</summary><p>Antes de pagar, você vê o currículo e pode voltar para corrigir. Se perceber depois, fale com a gente no WhatsApp (94) 99211-2600.</p></details></section>
+<details><summary>E se eu errar alguma informação?</summary><p>Antes de pagar, você vê o currículo e pode voltar para corrigir. Se perceber depois, fale com a gente no WhatsApp (94) 99211-2600.</p></details>
+<details><summary>E se eu me arrepender da compra?</summary><p>Você tem 7 dias para desistir e receber todo o valor de volta. É só pedir em “Cancelar compra”, no fim da página.</p></details></section>
 <section class="final"><button type="button" class="btn xl comecar">Fazer meu currículo agora</button></section>
 </div>
 
@@ -282,8 +285,9 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 <div class="box"><div id="pg">
 <label style="margin-top:0">CPF de quem vai pagar<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" maxlength="14"></label>
 <small>O Mercado Pago pede o CPF para gerar o Pix. Não guardamos esse número.</small>
-<label class="ck"><input type="checkbox" id="ok"> <span>Li e aceito os <a href="#" onclick="op('term');return false">Termos de Uso</a> e a <a href="#" onclick="op('priv');return false">Política de Privacidade</a>.</span></label>
+<label class="ck"><input type="checkbox" id="ok"> <span>Li e aceito os <a href="#" onclick="op('term');return false">Termos de Uso</a> e a <a href="#" onclick="op('priv');return false">Política de Privacidade</a>. Tenho 18 anos ou mais, ou autorização do meu responsável.</span></label>
 <p style="margin-bottom:0"><button class="btn xl full" id="pay" type="button">Gerar meu Pix</button></p>
+<small style="display:block;margin-top:10px">Pagamento único, sem mensalidade. Você tem 7 dias para desistir e receber o dinheiro de volta.</small>
 </div>
 <div id="pix"><div class="pagar"><h3>Falta só pagar o Pix<span id="vpix"></span></h3>
 <ol class="passos"><li>Copie o código abaixo.</li><li>No app do seu banco, abra Pix e escolha “Pix copia e cola”.</li><li>Pague e volte aqui. O currículo sai na hora.</li></ol>
@@ -305,26 +309,35 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 <dialog id="grande" aria-label="Modelo em tamanho grande"><div id="gcv"></div><div class="fecha acts"><button type="button" class="btn o" id="gfecha">Fechar</button><button type="button" class="btn" id="gquero">Quero este</button></div></dialog>
 <div id="printarea"></div>
 <footer>Currículo Rápido · Igor Kaik dos Santos<br>Pará, Brasil · Suporte: <a href="https://wa.me/5594992112600">(94) 99211-2600</a><br>
-<button type="button" class="btn o" id="instalar" hidden style="width:auto;margin:14px auto">Instalar no meu celular</button><br><button type="button" class="lnk" onclick="op('priv')">Política de Privacidade</button> · <button type="button" class="lnk" onclick="op('term')">Termos de Uso</button></footer>
+<button type="button" class="btn o" id="instalar" hidden style="width:auto;margin:14px auto">Instalar no meu celular</button><br><button type="button" class="lnk" onclick="op('priv')">Política de Privacidade</button> · <button type="button" class="lnk" onclick="op('term')">Termos de Uso</button> · <a href="#cancelar" class="lnk">Cancelar compra</a><span class="ident"></span></footer>
 
-<dialog id="priv"><h2>Política de Privacidade</h2><p><small>Última atualização: dezembro de 2026</small></p>
-<h3>1. Quem somos</h3><p>O Currículo Rápido é operado por Igor Kaik dos Santos, pessoa física, no Pará. Contato do responsável (controlador) e do encarregado: WhatsApp (94) 99211-2600.</p>
-<h3>2. Dados que coletamos</h3><p>Nome, cidade, bairro, telefone, e-mail, foto (opcional) e as informações profissionais que você digitar. Para gerar o Pix pedimos o seu CPF, que é enviado diretamente à processadora de pagamentos (Mercado Pago) e não fica guardado por nós. Não armazenamos dados bancários. O que você digita fica salvo no seu próprio aparelho por até 7 dias, para você não perder o que já fez. O CPF não é salvo, e você pode apagar tudo na primeira etapa.</p>
-<h3>3. Para que usamos</h3><p>Montar seu currículo, confirmar o pagamento via Mercado Pago, enviar o PDF para o seu e-mail, liberar o download e o link pelo WhatsApp, prestar suporte e cumprir obrigações legais (Lei 13.709/2018, LGPD).</p>
-<h3>4. Compartilhamento</h3><p>Não vendemos seus dados. Quando você gera o Pix, os dados do currículo são guardados para montar e entregar o PDF: por até 2 dias se o pagamento não for feito e por até 30 dias se for. Depois são apagados sozinhos. Para prestar o serviço, usamos o Mercado Pago (pagamento), a Vercel (hospedagem), o Upstash (banco de dados) e o Gmail (envio do e-mail), que podem processar dados fora do Brasil. Para apagar antes, fale com a gente no WhatsApp.</p><p>O link do PDF abre para qualquer pessoa que o tiver. Compartilhe só com quem você quiser.</p>
-<h3>5. Segurança e menores</h3><p>Usamos conexão segura (HTTPS). Menores de 18 anos devem usar o serviço com autorização de um responsável (ex.: Jovem Aprendiz).</p>
+<dialog id="priv"><h2>Política de Privacidade</h2><p><small>Última atualização: 25 de dezembro de 2026</small></p>
+<h3>1. Quem cuida dos seus dados</h3><p>O Currículo Rápido é operado por Igor Kaik dos Santos, pessoa física, no Pará, que é o responsável pelos seus dados (controlador).<span class="ident"></span> Para falar sobre seus dados, chame no WhatsApp (94) 99211-2600 ou responda ao e-mail em que você recebeu o currículo.</p>
+<h3>2. Que dados usamos</h3><ul><li><b>O que você digita no currículo:</b> nome, idade, cidade, bairro, telefone, e-mail, link, CNH, escolaridade, cursos, experiências, habilidades, idiomas e, se você quiser, uma foto.</li><li><b>CPF:</b> serve só para gerar o Pix. Ele passa pelo nosso servidor, segue para o Mercado Pago e não fica gravado com a gente. Não recebemos os dados da sua conta bancária.</li><li><b>Dados de acesso:</b> endereço IP e tipo de navegador, registrados pela hospedagem do site e pelo serviço de fontes do Google quando a página abre.</li></ul><p>Não usamos cookies de propaganda nem rastreamos você em outros sites. O que você digita também fica salvo no seu próprio aparelho por até 7 dias, para você não perder o que já fez. O CPF não entra nisso, e você pode apagar tudo na primeira etapa.</p><p>Evite colocar no currículo dados que a vaga não exige, como número de documentos, saúde ou religião.</p>
+<h3>3. Para que usamos</h3><ul><li>Montar, cobrar e entregar o seu currículo e dar suporte (execução do contrato).</li><li>Cumprir obrigações da lei e responder a reclamações (obrigação legal e exercício de direitos).</li></ul><p>Não vendemos seus dados e não enviamos seu currículo para empresas.</p>
+<h3>4. Por quanto tempo guardamos</h3><ul><li><b>Pix gerado e não pago:</b> até 2 dias.</li><li><b>Compra paga:</b> até 30 dias, para você poder baixar de novo. Depois, os dados saem sozinhos do nosso banco de dados.</li><li><b>E-mail de entrega, com o PDF:</b> uma cópia fica na nossa conta de e-mail como comprovante, enquanto for preciso para atender reclamações ou até você pedir para apagar.</li><li><b>Registro do pagamento:</b> fica no Mercado Pago pelo prazo que a lei exige.</li></ul>
+<h3>5. Com quem compartilhamos</h3><p>Só com quem é necessário para o serviço funcionar: Mercado Pago (pagamento), Vercel (hospedagem), Upstash (banco de dados), Google (envio do e-mail e fontes do site) e WhatsApp, se você falar com a gente por lá. Alguns deles guardam ou processam dados fora do Brasil, inclusive nos Estados Unidos.</p>
+<h3>6. Seus direitos</h3><p>Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), você pode pedir, de graça: saber se temos dados seus, receber uma cópia, corrigir, apagar, levar para outro serviço, saber com quem compartilhamos e retirar uma autorização. É só chamar nos contatos do item 1. Respondemos em até 15 dias. Se não ficar satisfeito, você pode reclamar na ANPD (gov.br/anpd).</p>
+<h3>7. Segurança</h3><p>O site usa conexão segura (HTTPS) e o acesso ao banco de dados é protegido por senha. O link do seu PDF abre para qualquer pessoa que o tiver, então compartilhe só com quem você quiser. Se acontecer um vazamento que possa prejudicar você, avisaremos você e a ANPD.</p>
+<h3>8. Menores de idade</h3><p>Quem tem 16 ou 17 anos pode usar o site com autorização do pai, da mãe ou do responsável. Para menores de 16 anos, é o responsável quem deve preencher e comprar.</p>
+<h3>9. Mudanças</h3><p>Se esta política mudar, a nova versão aparece aqui com a data atualizada.</p>
 <p><button class="btn" onclick="this.closest('dialog').close()">Fechar</button></p></dialog>
 
-<dialog id="term"><h2>Termos de Uso</h2>
-<h3>1. Serviço</h3><p>O Currículo Rápido permite montar um currículo e recebê-lo em PDF após a confirmação do pagamento via Pix, processado pelo Mercado Pago.</p>
-<h3>2. Preço e entrega</h3><p>O valor aparece antes do pagamento. Assim que o Pix é aprovado, o PDF em formato A4 é enviado para o e-mail informado e fica disponível por 30 dias para baixar ou abrir pelo link. Confira se o e-mail está certo antes de pagar e veja também a caixa de spam.</p>
-<h3>3. Reembolso</h3><p>Por ser conteúdo digital personalizado liberado de imediato, não há arrependimento após a liberação. Se houver qualquer falha técnica para receber ou baixar, fale pelo WhatsApp (94) 99211-2600.</p>
-<h3>4. Responsabilidade do usuário</h3><p>Você garante que as informações são verdadeiras e que tem direito de usar a foto enviada. Não garantimos contratação ou resultado em processos seletivos.</p>
-<h3>5. Propriedade</h3><p>O conteúdo do currículo é seu. Os modelos e o site pertencem ao Currículo Rápido.</p>
-<h3>6. Foro</h3><p>Aplica-se a lei brasileira, com foro do domicílio do consumidor (Código de Defesa do Consumidor).</p>
+<dialog id="term"><h2>Termos de Uso</h2><p><small>Última atualização: 25 de dezembro de 2026</small></p>
+<h3>1. Quem vende</h3><p>Currículo Rápido, operado por Igor Kaik dos Santos, pessoa física, no Pará.<span class="ident"></span> Atendimento: WhatsApp (94) 99211-2600 ou resposta ao e-mail de entrega.</p>
+<h3>2. O que você compra</h3><p>Um currículo em PDF, tamanho A4, montado com as informações que você digitar e no modelo que você escolher. Os nomes e dados dos exemplos são fictícios e as fotos são ilustrativas.</p>
+<h3>3. Preço e entrega</h3><p>O valor aparece antes do pagamento, é único e não tem mensalidade nem taxa extra. O pagamento é por Pix, pelo Mercado Pago. Assim que o Pix é aprovado, o PDF vai para o e-mail informado e fica disponível por 30 dias para baixar ou abrir pelo link. Se não achar o e-mail, olhe a caixa de spam ou fale com a gente.</p>
+<h3>4. Confira antes de pagar</h3><p>Antes do pagamento você vê o currículo inteiro e pode voltar para corrigir. Se perceber um erro depois, chame no WhatsApp.</p>
+<h3 id="cancelar">5. Desistência e reembolso</h3><p><b>Você pode desistir da compra em até 7 dias depois de receber o currículo, sem explicar o motivo, e recebe de volta todo o valor pago</b> (artigo 49 do Código de Defesa do Consumidor). Para pedir, toque em <a class="zajuda" href="https://wa.me/5594992112600?text=Quero%20cancelar%20minha%20compra%20no%20Curr%C3%ADculo%20R%C3%A1pido.%20O%20e-mail%20que%20usei%20foi%3A%20" target="_blank" rel="noopener">Cancelar minha compra</a> ou responda ao e-mail de entrega.</p><p>Se o PDF não chegar ou vier com defeito por falha nossa, corrigimos ou devolvemos o dinheiro, também depois dos 7 dias, nos prazos da lei.</p>
+<h3>6. Sua parte</h3><p>As informações do currículo precisam ser verdadeiras, e você precisa ter o direito de usar a foto enviada. Para comprar, é preciso ter 18 anos ou mais. Quem tem 16 ou 17 anos precisa da autorização do responsável, e para menores de 16 é o responsável quem compra.</p>
+<h3>7. O que não prometemos</h3><p>O Currículo Rápido não é agência de emprego, não recruta para empresas e não garante entrevista nem contratação. Comprar o currículo não é condição para se candidatar a nenhuma vaga.</p>
+<h3>8. De quem é cada coisa</h3><p>O conteúdo do currículo é seu, e você pode usar o PDF como quiser. O site e o visual dos modelos são do Currículo Rápido e não podem ser copiados para revenda.</p>
+<h3>9. Atendimento</h3><p>Respondemos dúvidas, reclamações e pedidos de cancelamento em até 5 dias.</p>
+<h3>10. Lei e foro</h3><p>Valem as leis brasileiras, e você pode resolver qualquer questão na Justiça da cidade onde mora.</p>
 <p><button class="btn" onclick="this.closest('dialog').close()">Fechar</button></p></dialog>
 
 <script>
+const HASH0=location.hash;
 const API_URL = "/api";
 // [nome, preço, selo]. A posição é o número do modelo no pedido: não mude a ordem, só some no fim. ORD é a ordem na tela.
 const T=[["Primeiro Emprego",8.99],["Profissional",9.99,"Mais vendido"],["Corporativo",10.99,"Recomendado"],["Criativo",11.99],["Moderno",12.99,"Recomendado"],["Currículo Premium",14.99,"Mais completo"],["Básico",7.99],["Criativo",11.99,"Recomendado"]];
@@ -505,7 +518,7 @@ $("pay").classList.remove("load");$("pix").scrollIntoView({block:"center"});poll
 $("pay").onclick=async()=>{const m=$("msg");m.style.color="";m.textContent="";
 const e0=erroDados();if(e0){m.textContent=e0[0]+" Toque em Corrigir dados.";return}
 if(!cpfOk($("cpf").value)){m.textContent="Digite um CPF válido para gerar o Pix.";$("cpf").focus();return}
-if(!$("ok").checked){m.textContent="Marque que aceita os Termos e a Política de Privacidade.";$("ok").focus();return}
+if(!$("ok").checked){m.textContent="Marque a caixa para aceitar os Termos e confirmar a idade.";$("ok").focus();return}
 const c=cur();if(!(c.obj+c.exp+c.for+c.cur+c.hab).trim()&&!confirm("Seu currículo está só com nome e contato. Quer continuar assim? Você pode voltar e preencher mais campos.")){return}
 busy(true);m.style.color="var(--m)";m.textContent="Gerando o Pix...";
 try{const d=await api("/criar-pix",{modelo:sel,dados:c,cpf:onlyD($("cpf").value),aceite:true});
@@ -612,4 +625,11 @@ if(aberto&&T[aberto.modelo]&&aberto.ate>Date.now()-24*60*60*1000){sel=aberto.mod
 else ir(-1,false);
 try{new IntersectionObserver(e=>document.body.classList.toggle("barra-ini",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe($("cta"))}catch(e){}
 if(!/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent))document.querySelectorAll(".zajuda").forEach(a=>a.href=a.href.replace("https://wa.me/","https://web.whatsapp.com/send?phone=").replace("?text=","&text="));
+// Identificação obrigatória do vendedor (Decreto 7.962/2013). Preencha e ela aparece no rodapé, nos Termos e na Privacidade.
+const LOJA={documento:"",endereco:"",email:""};
+document.querySelectorAll(".ident").forEach(e=>{const t=[LOJA.documento,LOJA.endereco,LOJA.email].filter(Boolean).join(" · ");if(t){e.textContent=(e.closest("footer")?"":" ")+t+(e.closest("footer")?"":".");if(e.closest("footer"))e.style.display="block"}});
+// Links diretos: /#termos, /#privacidade e /#cancelar
+function abreLink(h){const d={"#termos":"term","#privacidade":"priv","#cancelar":"term"}[h];if(!d)return;if(!$(d).open)op(d);if(h==="#cancelar")$("cancelar").scrollIntoView();else $(d).scrollTop=0}
+document.querySelectorAll('footer a[href="#cancelar"]').forEach(a=>a.onclick=e=>{e.preventDefault();abreLink("#cancelar")});
+abreLink(HASH0);
 </script></body></html>
