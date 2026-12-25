@@ -4,6 +4,7 @@
 <meta name="description" content="Faça seu currículo profissional em 5 minutos pelo celular, pague com Pix e receba o PDF no e-mail. A partir de R$ 7,99.">
 <meta name="theme-color" content="#0b4fe0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27lg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%230b4fe0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230a3aa8%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23lg%29%27/%3E%3Cpath%20d%3D%27M17%2011h21l11%2011v31H17z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M38%2011v11h11z%27%20fill%3D%27%23bcd0fa%27/%3E%3Cpath%20d%3D%27M36%2024%2024%2039h8l-3%2011%2013-17h-8z%27%20fill%3D%27%230b4fe0%27/%3E%3C/svg%3E">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Currículo Rápido">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Montserrat:wght@500;700&family=Source+Sans+3:wght@400;600&family=Poppins:wght@300;400;500;600;700;800&display=swap">
 <title>Currículo Rápido – Crie seu currículo e baixe em PDF</title>
@@ -128,6 +129,7 @@ body[data-tela=inicio] #criar,body:not([data-tela=inicio]) #inicio,body:not([dat
 body:not([data-tela=form]) #wiz,body:not([data-tela=form]) #lado,body:not([data-tela=modelos]) #modelos,body:not([data-tela=pagar]) #fim{display:none}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px}
 main,footer{max-width:1120px}main{padding-top:0}
+[hidden]{display:none!important}
 .ajuda{color:var(--m);font-size:14px;font-weight:600;text-decoration:none;padding:10px 0}.ajuda:hover{color:var(--b)}
 .btn.xl{min-height:58px;font-size:18px;padding:15px 28px;border-radius:14px}
 
@@ -294,7 +296,7 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 <dialog id="grande" aria-label="Modelo em tamanho grande"><div id="gcv"></div><div class="fecha acts"><button type="button" class="btn o" id="gfecha">Fechar</button><button type="button" class="btn" id="gquero">Quero este</button></div></dialog>
 <div id="printarea"></div>
 <footer>Currículo Rápido · Igor Kaik dos Santos<br>Pará, Brasil · Suporte: <a href="https://wa.me/5594992112600">(94) 99211-2600</a><br>
-<button type="button" class="lnk" onclick="op('priv')">Política de Privacidade</button> · <button type="button" class="lnk" onclick="op('term')">Termos de Uso</button></footer>
+<button type="button" class="btn o" id="instalar" hidden style="width:auto;margin:14px auto">Instalar no meu celular</button><br><button type="button" class="lnk" onclick="op('priv')">Política de Privacidade</button> · <button type="button" class="lnk" onclick="op('term')">Termos de Uso</button></footer>
 
 <dialog id="priv"><h2>Política de Privacidade</h2><p><small>Última atualização: dezembro de 2026</small></p>
 <h3>1. Quem somos</h3><p>O Currículo Rápido é operado por Igor Kaik dos Santos, pessoa física, no Pará. Contato do responsável (controlador) e do encarregado: WhatsApp (94) 99211-2600.</p>
@@ -504,8 +506,14 @@ if(!/^\d+$/.test(d.id))guardar(p);
 m.textContent="";abrirPix(p)
 }catch(e){busy(false);m.style.color="";m.textContent=e.message||"Não foi possível gerar o Pix. Tente de novo ou chame o suporte."}};
 
-$("dl").onclick=async()=>{if(pdfUrl){location.href=pdfUrl+"&baixar=1";return}render();$("printarea").innerHTML=cv(cur(),sel);try{await document.fonts.ready}catch(e){}window.print()};
+$("dl").onclick=async()=>{if(pdfUrl){const u=pdfUrl+"&baixar=1";if(navigator.standalone)window.open(u,"_blank");else location.href=u;return}render();$("printarea").innerHTML=cv(cur(),sel);try{await document.fonts.ready}catch(e){}window.print()};
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+
+// Instalar como aplicativo: o botão só aparece quando o navegador permite.
+let convite=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();convite=e;$("instalar").hidden=false});
+addEventListener("appinstalled",()=>{$("instalar").hidden=true});
+$("instalar").onclick=async()=>{if(!convite)return;convite.prompt();await convite.userChoice;convite=null;$("instalar").hidden=true};
 
 // Telas: -1 início, 0 a 4 perguntas, 5 modelos, 6 pagamento. O botão voltar do celular volta uma tela.
 const steps=[...document.querySelectorAll(".step")];let passo=-1,pixAberto=false;

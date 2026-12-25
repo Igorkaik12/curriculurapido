@@ -1,0 +1,17 @@
+{
+  "name": "Currículo Rápido",
+  "short_name": "Currículo Rápido",
+  "description": "Faça seu currículo profissional em 5 minutos e receba o PDF no e-mail.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "lang": "pt-BR",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#0b4fe0",
+  "icons": [
+    { "src": "/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icone-512-mascara.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
