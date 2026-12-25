@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "api/entregar.js": {
+      "maxDuration": 60,
+      "includeFiles": "{index.html,node_modules/@sparticuz/chromium/bin/**}"
+    },
+    "api/pdf.js": {
+      "maxDuration": 60,
+      "includeFiles": "{index.html,node_modules/@sparticuz/chromium/bin/**}"
+    }
+  }
+}

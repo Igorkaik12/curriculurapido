@@ -2,9 +2,10 @@
   "name": "curriculo-rapido",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": { "node": "22.x" },
   "dependencies": {
-    "@sparticuz/chromium": "latest",
-    "puppeteer-core": "latest"
+    "@sparticuz/chromium": "158.0.1",
+    "nodemailer": "11.2.0",
+    "puppeteer-core": "26.3.0"
   }
 }
