@@ -11,7 +11,7 @@ export default async function handler(req, res) {
       if (!pedido) return res.status(200).json({ status: "expirado" });
       if (!pedido.pago) return res.status(200).json({ status: "pendente" });
       return res.status(200).json({
-        status: "pago", pdf: linkPdf(id), whatsapp: linkWhatsApp(id, pedido), envia: temEmail() || temWhatsApp(),
+        status: "pago", pdf: linkPdf(id), whatsapp: linkWhatsApp(id), envia: temEmail() || temWhatsApp(),
       });
     }
     if (/^\d+$/.test(id)) return await statusAntigo(id, res);
