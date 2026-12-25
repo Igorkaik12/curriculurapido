@@ -57,11 +57,14 @@ export async function conferirPedido(codigo) {
 
 export const linkPdf = (codigo) => `${siteUrl()}/api/pdf?pedido=${codigo}`;
 
+export function numeroWhatsApp(tel) {
+  return `55${tel.replace(/\D/g, "")}`;
+}
+
 // Abre o WhatsApp do próprio cliente, na conversa dele com ele mesmo, com o link pronto.
 export function linkWhatsApp(codigo, pedido) {
-  const numero = pedido.dados.tel.replace(/\D/g, "");
   const texto = `Meu currículo em PDF: ${linkPdf(codigo)}`;
-  return `https://wa.me/55${numero}?text=${encodeURIComponent(texto)}`;
+  return `https://wa.me/${numeroWhatsApp(pedido.dados.tel)}?text=${encodeURIComponent(texto)}`;
 }
 
 export const mascararEmail = (mail) => mail.replace(/^(.{1,2})[^@]*(@.+)$/, "$1***$2");

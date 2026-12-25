@@ -1,7 +1,7 @@
 import nodemailer from "nodemailer";
 import { linkPdf, nomeArquivo } from "./pedidos.js";
 
-export const temEmail = () => Boolean(process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD);
+export const temEmail = () => Boolean(process.env.GMAIL_CONTA && process.env.GMAIL_APP_PASSWORD);
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
@@ -9,7 +9,7 @@ export async function enviarEmail(codigo, pedido, pdf) {
   const { nome, mail } = pedido.dados;
   const primeiro = nome.trim().split(/\s+/)[0];
   const link = linkPdf(codigo);
-  const conta = process.env.GMAIL_USER.trim();
+  const conta = process.env.GMAIL_CONTA.trim();
 
   const correio = nodemailer.createTransport({
     service: "gmail",
