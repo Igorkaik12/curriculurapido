@@ -61,10 +61,12 @@ export function numeroWhatsApp(tel) {
   return `55${tel.replace(/\D/g, "")}`;
 }
 
-// Abre o WhatsApp do próprio cliente, na conversa dele com ele mesmo, com o link pronto.
-export function linkWhatsApp(codigo, pedido) {
-  const texto = `Meu currículo em PDF: ${linkPdf(codigo)}`;
-  return `https://wa.me/${numeroWhatsApp(pedido.dados.tel)}?text=${encodeURIComponent(texto)}`;
+// Abre a conversa do cliente com a loja, com o link do PDF já escrito. Ele só toca em enviar.
+const LOJA = "5594992112600";
+
+export function linkWhatsApp(codigo) {
+  const texto = `Oi! Comprei meu currículo no site Currículo Rápido. Meu PDF: ${linkPdf(codigo)}`;
+  return `https://wa.me/${LOJA}?text=${encodeURIComponent(texto)}`;
 }
 
 export const mascararEmail = (mail) => mail.replace(/^(.{1,2})[^@]*(@.+)$/, "$1***$2");
