@@ -183,7 +183,7 @@ main>section:nth-of-type(3) .box{padding:14px}
 <div class="acts"><button class="btn o" id="cp" type="button">Copiar código Pix</button></div></div>
 <p id="st" style="font-weight:600"></p>
 <p id="stmail" aria-live="polite"></p>
-<div class="acts"><button class="btn" id="dl" type="button" disabled>Baixar meu PDF</button><a class="btn wa-btn" id="zapcv" href="#" target="_blank" rel="noopener" style="display:none">Receber no meu WhatsApp</a></div>
+<div class="acts"><button class="btn" id="dl" type="button" disabled>Baixar meu PDF</button><a class="btn wa-btn" id="zapcv" href="#" target="_blank" rel="noopener" style="display:none">Receber no WhatsApp</a></div>
 <p id="dica"><small></small></p>
 <p><a class="lnk" id="wabtn" href="#" target="_blank" rel="noopener" style="display:none">Precisa de ajuda? Fale com a gente</a></p>
 <p><button class="lnk" id="novo" type="button">Corrigir dados / gerar novo Pix</button></p></div>
@@ -196,7 +196,7 @@ main>section:nth-of-type(3) .box{padding:14px}
 <dialog id="priv"><h2>Política de Privacidade</h2><p><small>Última atualização: dezembro de 2026</small></p>
 <h3>1. Quem somos</h3><p>O Currículo Rápido é operado por Igor Kaik dos Santos, pessoa física, no Pará. Contato do responsável (controlador) e do encarregado: WhatsApp (94) 99211-2600.</p>
 <h3>2. Dados que coletamos</h3><p>Nome, cidade, bairro, telefone, e-mail, foto (opcional) e as informações profissionais que você digitar. Para gerar o Pix pedimos o seu CPF, que é enviado diretamente à processadora de pagamentos (Mercado Pago) e não fica guardado por nós. Não armazenamos dados bancários.</p>
-<h3>3. Para que usamos</h3><p>Montar seu currículo, confirmar o pagamento via Mercado Pago, enviar o PDF para o seu e-mail, liberar o download e o link para o seu WhatsApp, prestar suporte e cumprir obrigações legais (Lei 13.709/2018, LGPD).</p>
+<h3>3. Para que usamos</h3><p>Montar seu currículo, confirmar o pagamento via Mercado Pago, enviar o PDF para o seu e-mail, liberar o download e o link pelo WhatsApp, prestar suporte e cumprir obrigações legais (Lei 13.709/2018, LGPD).</p>
 <h3>4. Compartilhamento</h3><p>Não vendemos seus dados. Quando você gera o Pix, os dados do currículo são guardados para montar e entregar o PDF: por até 2 dias se o pagamento não for feito e por até 30 dias se for. Depois são apagados sozinhos. Para prestar o serviço, usamos o Mercado Pago (pagamento), a Vercel (hospedagem), o Upstash (banco de dados) e o Gmail (envio do e-mail), que podem processar dados fora do Brasil. Para apagar antes, fale com a gente no WhatsApp.</p><p>O link do PDF abre para qualquer pessoa que o tiver. Compartilhe só com quem você quiser.</p>
 <h3>5. Segurança e menores</h3><p>Usamos conexão segura (HTTPS). Menores de 18 anos devem usar o serviço com autorização de um responsável (ex.: Jovem Aprendiz).</p>
 <p><button class="btn" onclick="this.closest('dialog').close()">Fechar</button></p></dialog>
@@ -297,8 +297,8 @@ function fim(r,id){
   $("wabtn").style.display="inline-block";
   if(r.status==="pago"){
     pdfUrl=r.pdf;
-    $("zapcv").href=r.whatsapp;$("zapcv").style.display="inline-flex";
-    $("dica").firstChild.textContent="No WhatsApp, abre a conversa com você mesmo e o link do PDF já vai escrito. É só enviar para ficar guardado.";
+    $("zapcv").href=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)?r.whatsapp:r.whatsapp.replace("https://wa.me/","https://web.whatsapp.com/send?phone=").replace("?text=","&text=");$("zapcv").style.display="inline-flex";
+    $("dica").firstChild.textContent="No WhatsApp, abre a conversa com a gente, no (94) 99211-2600, e o link do seu PDF já vai escrito. É só tocar em enviar para ficar guardado.";
     if(r.envia)entregar(id,0);
   }else $("dica").firstChild.textContent="Ao clicar em Baixar, escolha “Salvar como PDF” na janela que abrir.";
 }
