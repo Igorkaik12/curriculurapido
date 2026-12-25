@@ -18,7 +18,7 @@ const MODELOS = [
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido." });
   try {
-    const { modelo, dados: recebidos, cpf } = req.body || {};
+    const { modelo, dados: recebidos, cpf, aceite } = req.body || {};
     const item = MODELOS[Number(modelo)];
     if (!item) return res.status(400).json({ erro: "Modelo inválido." });
 
@@ -71,6 +71,8 @@ export default async function handler(req, res) {
       try {
         await salvarPedido(codigo, {
           pagamento: id, modelo: Number(modelo), preco: item.preco, dados, pago: false,
+          // Prova de que o cliente aceitou os Termos, e quando.
+          aceite: aceite === true ? new Date().toISOString() : null,
         });
         id = codigo;
       } catch (e) {
