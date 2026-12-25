@@ -1,3 +1,4 @@
+import { temEmail } from "./_lib/email.js";
 import { codigoValido, conferirPedido, linkPdf, linkWhatsApp } from "./_lib/pedidos.js";
 
 export default async function handler(req, res) {
@@ -9,7 +10,7 @@ export default async function handler(req, res) {
       if (!pedido) return res.status(200).json({ status: "expirado" });
       if (!pedido.pago) return res.status(200).json({ status: "pendente" });
       return res.status(200).json({
-        status: "pago", pdf: linkPdf(id), whatsapp: linkWhatsApp(id, pedido),
+        status: "pago", pdf: linkPdf(id), whatsapp: linkWhatsApp(id, pedido), email: temEmail(),
       });
     }
     if (/^\d+$/.test(id)) return await statusAntigo(id, res);
