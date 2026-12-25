@@ -25,6 +25,7 @@ export async function gerarPdf({ dados, modelo }) {
     await pagina.setContent(html, { waitUntil: "load", timeout: 20_000 });
     await pagina.emulateMediaType("print");
     await pagina.evaluate(async (d, n) => {
+      document.title = `Currículo - ${d.nome}`;
       document.body.innerHTML = `<div id="printarea">${cv(d, n)}</div>`;
       await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
       await document.fonts.ready;
