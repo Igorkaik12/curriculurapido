@@ -2,15 +2,16 @@ import crypto from "node:crypto";
 import { temBanco } from "./_lib/banco.js";
 import { limparDados, salvarPedido, siteUrl } from "./_lib/pedidos.js";
 
-// Preço de cada modelo, na mesma ordem do site (index.html).
-// Para mudar um valor, altere aqui E também no index.html.
+// Preço de cada modelo. A posição é o número do modelo no pedido: não mude a ordem, só some no fim.
+// Para mudar um valor, altere aqui E também no index.html (lista T).
 const MODELOS = [
-  { nome: "Primeiro Emprego", preco: 5.99 },
-  { nome: "Jovem Aprendiz", preco: 6.99 },
-  { nome: "Corporativo", preco: 7.99 },
-  { nome: "Criativo", preco: 8.99 },
-  { nome: "Moderno", preco: 9.99 },
-  { nome: "Currículo Premium", preco: 12.99 },
+  { nome: "Primeiro Emprego", preco: 8.99 },
+  { nome: "Jovem Aprendiz", preco: 9.99 },
+  { nome: "Corporativo", preco: 10.99 },
+  { nome: "Criativo", preco: 11.99 },
+  { nome: "Moderno", preco: 12.99 },
+  { nome: "Currículo Premium", preco: 14.99 },
+  { nome: "Básico", preco: 7.99 },
 ];
 
 export default async function handler(req, res) {

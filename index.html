@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Crie seu currículo profissional em 5 minutos, pague com Pix e receba em PDF no e-mail e no WhatsApp.">
+<meta name="description" content="Faça seu currículo profissional em 5 minutos pelo celular, pague com Pix e receba o PDF no e-mail. A partir de R$ 7,99.">
 <meta name="theme-color" content="#0b4fe0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27lg%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20stop-color%3D%27%230b4fe0%27/%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230a3aa8%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2715%27%20fill%3D%27url%28%23lg%29%27/%3E%3Cpath%20d%3D%27M17%2011h21l11%2011v31H17z%27%20fill%3D%27%23fff%27/%3E%3Cpath%20d%3D%27M38%2011v11h11z%27%20fill%3D%27%23bcd0fa%27/%3E%3Cpath%20d%3D%27M36%2024%2024%2039h8l-3%2011%2013-17h-8z%27%20fill%3D%27%230b4fe0%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,21 +70,10 @@ progress::-webkit-progress-bar{background:var(--l)}progress::-webkit-progress-va
 .op{border-radius:12px;padding:12px;text-align:left;font-weight:700;min-height:56px}.tags{display:flex;flex-wrap:wrap;gap:8px}.tag{border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px}
 .op[aria-pressed=true],.tag[aria-pressed=true]{border-color:var(--b);background:#eef3ff;color:var(--bd)}
 .job{border:1.5px solid var(--l);border-radius:12px;padding:14px;margin-bottom:12px}.job .rm{padding-left:0;margin-top:8px}
-body:not(.rev) #fim,body:not(.rev) #pg{display:none}
 @media(max-width:560px){.ops{grid-template-columns:1fr}}
-@media(min-width:1100px){body:not(.rev) #fim{display:block}}
 @page{size:A4;margin:0}
 @media print{body{background:#fff}header,main,footer,dialog{display:none!important}#printarea{display:block!important}.cv{min-height:297mm}}
 #printarea{display:none}
-@media(min-width:1100px){
-header,footer{max-width:1320px}
-main{max-width:1320px;display:grid;grid-template-columns:minmax(0,1fr) 520px;column-gap:32px;align-items:start}
-.hero,#modelos{grid-column:1/-1}
-main>section:nth-of-type(2){grid-column:1}
-main>section:nth-of-type(3){grid-column:2;grid-row:3;position:sticky;top:12px;margin-top:36px;max-height:calc(100vh - 24px);overflow:auto}
-main>section:nth-of-type(3) .box{padding:14px}
-#prev{max-height:max(240px,calc(100vh - 480px));overflow:auto;border:1px solid var(--l);border-radius:8px;margin-bottom:10px}
-}
 
 .cv ul.bu{list-style:none;margin:0;padding:0}.cv ul.bu li{position:relative;padding-left:16px;margin:3px 0}.cv ul.bu li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--a)}
 .cv .xb{margin-bottom:12px}.cv .xh{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.cv .xh em{font-style:normal;font-size:.92em;color:var(--a);white-space:nowrap}
@@ -134,68 +123,165 @@ main>section:nth-of-type(3) .box{padding:14px}
 .t1 h4 .hic{display:none}.t5 h4 .hic{margin:0}
 .cv .ci{display:flex;gap:9px;align-items:flex-start}.cv .ci .cx{display:block;min-width:0}
 .cv .ci>.ic{width:15px;height:15px;stroke-width:1.8;color:var(--a);flex:none;margin-top:3px}
-</style></head><body>
-<header><div class="logo" style="display:flex;align-items:center;gap:10px"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#0b4fe0'/><stop offset='1' stop-color='#0a3aa8'/></linearGradient></defs><rect width='64' height='64' rx='15' fill='url(#lg)'/><path d='M17 11h21l11 11v31H17z' fill='#fff'/><path d='M38 11v11h11z' fill='#bcd0fa'/><path d='M36 24 24 39h8l-3 11 13-17h-8z' fill='#0b4fe0'/></svg><div>Currículo <span>Rápido</span></div></div></header>
+/* Telas: inicio, form, modelos, pagar. Só uma aparece por vez. */
+body[data-tela=inicio] #criar,body:not([data-tela=inicio]) #inicio,body:not([data-tela=inicio]) footer{display:none}
+body:not([data-tela=form]) #wiz,body:not([data-tela=form]) #lado,body:not([data-tela=modelos]) #modelos,body:not([data-tela=pagar]) #fim{display:none}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:1120px}
+main,footer{max-width:1120px}main{padding-top:0}
+.ajuda{color:var(--m);font-size:14px;font-weight:600;text-decoration:none;padding:10px 0}.ajuda:hover{color:var(--b)}
+.btn.xl{min-height:58px;font-size:18px;padding:15px 28px;border-radius:14px}
+
+.hero{display:grid;gap:28px;padding:14px 0 8px}.hero h1{margin:0 0 12px;text-wrap:balance}.hero p{margin:0 0 20px;font-size:17px}
+.sob{display:block;margin-top:12px;color:var(--m);font-size:14px;font-weight:600}
+.vitrine{position:relative;height:330px;overflow:hidden;border-radius:18px;background:linear-gradient(160deg,#dfe9ff,#f1f5ff)}
+.vitrine .fl{position:absolute;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 14px 34px #12306b2e}
+.vitrine .f1{width:236px;height:334px;left:50%;top:34px;margin-left:-118px;z-index:2;--z:.2973}
+.vitrine .f2,.vitrine .f3{width:190px;height:269px;top:70px;--z:.2393}.vitrine .f2{left:50%;margin-left:-226px}.vitrine .f3{left:50%;margin-left:36px}
+.aviso{position:absolute;z-index:3;left:14px;right:14px;bottom:14px;max-width:330px;margin:auto;background:#fff;border-radius:14px;padding:11px 14px;display:flex;gap:11px;align-items:center;box-shadow:0 10px 26px #12306b33;font-size:13px;line-height:1.35}
+.aviso svg{flex:none;width:34px;height:34px}.aviso b{display:block;font-size:14px}.aviso span{color:var(--m)}
+.como{list-style:none;margin:0;padding:0;display:grid;gap:12px;counter-reset:p}.como li{counter-increment:p;display:grid;grid-template-columns:36px 1fr;column-gap:14px;align-items:start}
+.como li::before{content:counter(p);grid-row:1/3;width:36px;height:36px;border-radius:11px;background:#e2ebff;color:var(--bd);font-weight:800;display:grid;place-items:center}.como b{font-size:17px;line-height:1.35}.como span{color:var(--m);font-size:15px}
+#inicio section{margin:44px 0}#inicio h2,#modelos h2,#fim h2{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.02em}#inicio h2+p{margin:0 0 16px;color:var(--m)}#inicio h2+.como{margin-top:16px}
+.faq details{border-bottom:1.5px solid var(--l);padding:4px 0}.faq summary{cursor:pointer;font-weight:700;padding:12px 0}.faq p{margin:0 0 14px;color:var(--m);max-width:62ch}
+.final{text-align:center}.final .btn{max-width:420px}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{position:relative;padding:8px;background:#fff;border:2px solid var(--l);border-radius:14px;cursor:pointer;font:inherit;color:inherit;text-align:left;display:block;width:100%;min-width:0}
+.card h3{margin:9px 2px 0;font-size:15px;line-height:1.25;letter-spacing:-.01em}.card .price{display:block;margin:1px 2px 4px;font-size:18px}.card .thumb{pointer-events:none}
+.card.sel{border-color:var(--b);box-shadow:0 0 0 3px #0b4fe033}.card.sel::after{content:"✓";position:absolute;right:-7px;top:-9px;width:28px;height:28px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.selo{display:inline-block;margin:9px 2px -4px;background:#ffd84d;color:#4a3600;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px}
+#criar .card h3{margin:9px 2px 0;font-size:15px;line-height:1.25}.ver{display:block;width:100%;margin-top:-2px;padding:9px 0}
+
+#criar{padding-bottom:24px}#wiz{max-width:640px;margin:0 auto}
+.step h3{margin:18px 0 0;font-size:23px;line-height:1.25;letter-spacing:-.02em}.step>p{margin:6px 0 10px}.step>p small{font-size:15px}
+input,textarea,select{font-size:16px;font-weight:500;padding:13px;border-radius:11px}textarea{field-sizing:content;min-height:92px;resize:vertical}label{font-size:15px}
+.nav{position:sticky;bottom:0;z-index:5;background:#fff;margin:22px -16px -16px;padding:12px 16px 16px;border-radius:0 0 14px 14px;border-top:1.5px solid var(--l)}.nav #back{flex:0 0 112px}
+.pular{display:block;margin:6px auto 0}.ops{grid-template-columns:1fr 1fr}.op{min-height:60px;line-height:1.3}
+.tags{margin-top:10px}.tag{min-height:44px;padding:9px 15px;font-size:15px}
+.sug{margin-top:6px;padding-left:0}
+.rasc{font-size:14px;color:var(--m);margin:12px 0 0}
+
+#modelos>p,#fim>p{margin:0 0 14px;color:var(--m)}
+.fotob{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:12px 14px;border:1.5px dashed #9db6f5;border-radius:14px;background:#fff;cursor:pointer;font-weight:700}.fotob input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.fotob:focus-within{outline:3px solid #0b4fe066;outline-offset:2px}.fotob svg{width:26px;height:26px;flex:none;color:var(--b)}.fotob img{width:44px;height:44px;border-radius:50%;object-fit:cover}.fotob small{display:block;font-weight:400}
+#barra{display:none;position:fixed;z-index:20;left:0;right:0;bottom:0;background:#fff;border-top:1.5px solid var(--l);padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -8px 24px #12306b14}
+#barra>div{max-width:1088px;margin:auto;display:flex;align-items:center;gap:14px}#barra p{margin:0;line-height:1.25;font-size:14px;color:var(--m);flex:1;min-width:0}#barra p b{display:block;color:var(--t);font-size:20px}#barra .btn{width:auto;flex:0 1 auto;white-space:nowrap}
+body[data-tela=modelos] #barra{display:block}body[data-tela=modelos] #criar{padding-bottom:104px}body[data-tela=modelos] #barra .so-ini,body[data-tela=inicio] #barra .so-mod{display:none}
+body[data-tela=inicio] #barra .btn{flex:1}
+
+.resumo{display:grid;gap:0;padding:4px 18px}.resumo>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1.5px solid var(--l);line-height:1.35}.resumo>div:last-child{border:0}.resumo span{min-width:0;overflow-wrap:anywhere}.resumo small{display:block}
+.resumo .lnk{flex:none}#mp{font-size:22px}
+.pagam{display:grid;gap:16px}#prev{overflow:hidden;border:1.5px solid var(--l);border-radius:12px;max-height:300px;position:relative}#prev.tudo{max-height:none}
+#fim .box{margin:0}#pix h3{margin:0 0 4px;font-size:22px}#pix textarea{height:64px}#pix .passos{text-align:left;margin:14px 0;padding-left:22px;color:var(--m)}
+#qrb summary{cursor:pointer;font-weight:700;color:var(--b);padding:10px 0}#st{font-weight:700}
+#pix.pago #qrb,#pix.pago .passos{display:none}
+#grande{padding:14px;max-width:820px}#grande .fecha{position:sticky;bottom:0;padding-top:12px;background:#fff}
+
+@media(max-width:899px){body.barra-ini[data-tela=inicio] #barra{display:block}#lado{display:none!important}}
+@media(max-width:560px){header{padding:12px 16px}.logo{font-size:20px}.logo svg{width:34px;height:34px}.hero .btn{width:100%}#criar .box{padding:16px}.two{gap:0}.ops{grid-template-columns:1fr 1fr}.op{padding:11px;font-size:15px}}
+@media(min-width:561px){.nav{margin:22px -20px -20px;padding:14px 20px 18px}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.como{grid-template-columns:repeat(3,1fr);gap:24px}.card{padding:12px}#criar .card h3,#inicio .card h3{font-size:17px}}
+@media(min-width:900px){
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:48px;padding:34px 0 10px}.hero h1{font-size:52px}.vitrine{height:430px}
+.vitrine .f1{width:290px;height:410px;margin-left:-145px;--z:.3653}.vitrine .f2,.vitrine .f3{width:230px;height:325px;top:86px;--z:.2897}.vitrine .f2{margin-left:-270px}.vitrine .f3{margin-left:40px}
+#inicio .grid{grid-template-columns:repeat(4,minmax(0,1fr))}#modelos .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}#wiz{max-width:none;margin:0}
+#lado{position:sticky;top:16px}#lado p{margin:0 0 8px;font-weight:700;font-size:14px;color:var(--m)}#prevl{border:1.5px solid var(--l);border-radius:12px;overflow:hidden;background:#fff;max-height:calc(100vh - 70px)}
+.pagam{grid-template-columns:minmax(0,1fr) 460px;gap:28px;align-items:start}.pagam .dir{order:2}.pagar{display:flex;flex-direction:column;align-items:center}.pagar h3{order:-2}#qrb{order:-1;margin-bottom:8px}#prev{max-height:none}#vertudo{display:none}
+}
+/* 7 Básico (simples, preto e branco) */
+.t7{--a:#222;--f:'Source Sans 3',Arial,sans-serif;font-size:15px;color:#222}.t7 .top{display:block;padding:52px 64px 0;text-align:center}.t7 h2{font-size:27px;font-weight:600}.t7 .ct{justify-content:center;gap:2px 14px;color:#333}.t7 .ic,.t7 h4 .hic{display:none}
+.t7 .body{padding:10px 64px 40px}.t7 h4{color:#222;font-size:15px;border-bottom:1px solid #777;padding-bottom:3px;margin:24px 0 9px}.t7 .chips{display:block}.t7 .chip{background:none;padding:0;color:#222;font-size:15px}.t7 .chip:not(:last-child)::after{content:", "}.t7 .bl b{font-weight:600}
+@media print{body{padding:0!important}#barra{display:none!important}}
+</style></head><body data-tela="inicio">
+<header><a href="#" id="casa" class="logo" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#0b4fe0'/><stop offset='1' stop-color='#0a3aa8'/></linearGradient></defs><rect width='64' height='64' rx='15' fill='url(#lg)'/><path d='M17 11h21l11 11v31H17z' fill='#fff'/><path d='M38 11v11h11z' fill='#bcd0fa'/><path d='M36 24 24 39h8l-3 11 13-17h-8z' fill='#0b4fe0'/></svg><div>Currículo <span>Rápido</span></div></a><a class="ajuda" href="https://wa.me/5594992112600" target="_blank" rel="noopener">Dúvidas? WhatsApp</a></header>
 <main>
-<div class="hero"><h1>Crie seu currículo profissional em 5 minutos</h1>
-<p>Escolha um modelo, preencha seus dados e pague com Pix. Assim que confirmar, seu currículo em PDF chega no seu e-mail e você também pode baixar ou guardar no WhatsApp. Sem cadastro, sem complicação. Modelos a partir de <b id="hp"></b>.</p>
-<div class="acts"><a class="btn" href="#modelos">Escolher meu modelo</a><a class="btn o" href="https://wa.me/5594992112600" target="_blank" rel="noopener">Falar no WhatsApp</a></div></div>
+<div id="inicio">
+<div class="hero"><div><h1>Faça seu currículo profissional em 5 minutos</h1>
+<p>Responda algumas perguntas, escolha o visual e receba o PDF no seu e-mail assim que o Pix for confirmado.</p>
+<button type="button" class="btn xl comecar" id="cta">Fazer meu currículo agora</button>
+<span class="sob">A partir de <span id="hp"></span> · Pague com Pix · Sem cadastro</span></div>
+<div class="vitrine" aria-hidden="true"><div class="fl f2" data-v="0"></div><div class="fl f3" data-v="5"></div><div class="fl f1" data-v="1"></div>
+<div class="aviso"><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#dcfce7"/><path d="M10 17.5l5 5 9.5-11" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Pagamento confirmado</b><span>O PDF já foi para o seu e&#8209;mail</span></div></div></div></div>
 
-<section id="modelos"><h2>1. Escolha o modelo</h2><div class="grid" id="tpls"></div></section>
+<section><h2>Como funciona</h2><ol class="como"><li><b>Responda as perguntas</b><span>Tem textos prontos para tocar. Serve até para quem nunca trabalhou.</span></li><li><b>Escolha o visual</b><span>Você vê cada modelo já com os seus dados.</span></li><li><b>Pague com Pix e receba</b><span>O PDF chega no e-mail e também dá para baixar na hora.</span></li></ol></section>
 
-<section id="dados"><h2>2. Preencha seus dados</h2><div class="box" id="wiz">
-<div class="prog"><span id="pt" aria-live="polite"></span><b id="pn"></b></div><progress id="bar" max="7" value="1" aria-label="Progresso do formulário"></progress>
-<div class="step" data-t="Dados pessoais" hidden><h3 tabindex="-1">Vamos começar pelos seus dados</h3><p><small>Essas informações aparecem no topo do seu currículo.</small></p>
-<div class="warn">🔒 Seus dados são usados só para montar seu currículo e confirmar o pagamento. Veja a <a href="#" onclick="op('priv');return false">Política de Privacidade</a>.</div><label>Nome completo <b>*</b><input id="nome" placeholder="Ex: João da Silva Santos" autocomplete="name"></label><div class="two"><label>Telefone / WhatsApp <b>*</b><input id="tel" type="tel" placeholder="(94) 99999-9999" autocomplete="tel"></label><label>E-mail <b>*</b><input id="mail" type="email" placeholder="exemplo@email.com" autocomplete="email"></label></div><div class="two"><label>Cidade<input id="cid" placeholder="Ex: Parauapebas - PA"></label><label>Bairro<input id="bai" placeholder="Ex: Centro"></label></div><label>Foto (opcional)<input id="foto" type="file" accept="image/*"></label>
-</div>
-<div class="step" data-t="Objetivo" hidden><h3 tabindex="-1">Qual tipo de vaga você procura?</h3><p><small>Toque em uma opção para receber um texto pronto. Você pode editar ou pular.</small></p>
-<div class="ops" id="ops"></div><label>Objetivo (opcional)<textarea id="obj" rows="4" placeholder="Ex: Busco oportunidade como auxiliar administrativo"></textarea></label>
-</div>
-<div class="step" data-t="Experiência" hidden><h3 tabindex="-1">Onde você já trabalhou?</h3><p><small>Vale com carteira, sem carteira, bicos ou trabalho por conta própria. Nunca trabalhou? Toque em Continuar.</small></p>
-<div id="jobs"></div><button type="button" class="btn o full" id="addjob">+ Adicionar trabalho</button><textarea id="exp" hidden></textarea>
-</div>
-<div class="step" data-t="Formação" hidden><h3 tabindex="-1">Onde você estudou?</h3><p><small>Coloque curso, escola ou faculdade e o ano.</small></p>
-<label>Formação (opcional)<textarea id="for" rows="4" placeholder="Curso, escola ou faculdade, ano"></textarea></label>
-</div>
-<div class="step" data-t="Habilidades" hidden><h3 tabindex="-1">Quais são suas habilidades?</h3><p><small>Toque nas que combinam com você ou escreva outras.</small></p>
-<div class="tags" id="tags"></div><label>Habilidades (opcional)<textarea id="hab" rows="2" placeholder="Separe por vírgula: Comunicação, Excel, Organização"></textarea></label><label>Idiomas<input id="idi" placeholder="Ex: Português (nativo), Inglês básico"></label>
-</div>
-<div class="step" data-t="Informações extras" hidden><h3 tabindex="-1">Quer acrescentar mais alguma coisa?</h3><p><small>Tudo aqui é opcional.</small></p>
-<label>Cursos e qualificações<textarea id="cur" rows="3" placeholder="Nome do curso, instituição, carga horária e ano"></textarea></label><div class="two"><label>LinkedIn ou site<input id="lnk" placeholder="linkedin.com/in/seunome"></label><label>Idade<input id="ida" type="number" min="14" max="99" placeholder="Ex: 22"></label></div><label>CNH<input id="cnh" placeholder="Ex: Categoria B"></label><label>Informações adicionais<textarea id="adc" rows="2" placeholder="Ex: disponibilidade de horário"></textarea></label>
-</div>
-<div class="step" data-t="Revisão e pagamento" hidden><h3 tabindex="-1">Confira seu currículo</h3><p><small>Veja a prévia. Se algo estiver errado, toque em Voltar. Depois, gere o Pix.</small></p>
+<section><h2>Modelos e preços</h2><p>Toque no que você mais gostou para começar. Dá para trocar depois.</p><div class="grid" id="tpls"></div></section>
 
+<section class="faq"><h2>Perguntas comuns</h2>
+<details><summary>Nunca trabalhei. Serve para mim?</summary><p>Serve. Você pula a parte de experiência e o currículo destaca seus estudos, cursos e habilidades.</p></details>
+<details><summary>Quando recebo o currículo?</summary><p>Assim que o Pix for confirmado, o PDF é enviado para o seu e-mail. Na mesma tela você também pode baixar ou receber no WhatsApp.</p></details>
+<details><summary>E se eu errar alguma informação?</summary><p>Antes de pagar, você vê o currículo e pode voltar para corrigir. Se perceber depois, fale com a gente no WhatsApp (94) 99211-2600.</p></details></section>
+<section class="final"><button type="button" class="btn xl comecar">Fazer meu currículo agora</button></section>
 </div>
-<div id="werr" role="alert"></div><div class="nav"><button type="button" class="btn o" id="back">← Voltar</button><button type="button" class="btn" id="next">Continuar →</button></div>
-</div></section>
 
-<section id="fim"><h2>3. Confira e pague</h2><div class="box"><div id="prev"></div>
-<p><b>Modelo:</b> <span id="mn"></span> · <b>Valor:</b> <span id="mp" class="price"></span><br>
-<small>Pagamento único via Pix. Assim que o Pix for confirmado, o PDF vai para <b id="vaimail">seu e-mail</b> e você também pode baixar ou guardar no WhatsApp aqui mesmo.</small></p>
-<div id="pg">
-<label>Digite seu CPF para gerar o Pix <b>*</b><input id="cpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" maxlength="14"></label>
-<small>Usamos seu CPF apenas para processar o pagamento com segurança via Mercado Pago. Não guardamos o CPF.</small>
+<div id="criar">
+<div class="box" id="wiz">
+<div class="prog"><span id="pt" aria-live="polite"></span><b id="pn"></b></div><progress id="bar" max="7" value="1" aria-label="Progresso"></progress>
+<div class="step" data-t="Seus dados" hidden><h3 tabindex="-1">Como a empresa fala com você?</h3>
+<label>Nome completo<input id="nome" placeholder="Ex: João da Silva Santos" autocomplete="name"></label><label>WhatsApp<input id="tel" type="tel" inputmode="tel" placeholder="(94) 99999-9999" autocomplete="tel"></label><label>E-mail para receber o currículo<input id="mail" type="email" inputmode="email" placeholder="exemplo@email.com" autocomplete="email"></label><div class="two"><label>Cidade<input id="cid" placeholder="Ex: Parauapebas - PA"></label><label>Bairro (opcional)<input id="bai" placeholder="Ex: Centro"></label></div>
+<p class="rasc">🔒 Seus dados são usados só para montar e entregar seu currículo. <a href="#" onclick="op('priv');return false">Política de Privacidade</a></p>
+<button type="button" class="lnk" id="limpar" hidden>Apagar o que eu já preenchi neste aparelho</button>
+</div>
+<div class="step" data-t="Objetivo" hidden><h3 tabindex="-1">O que você procura?</h3><p><small>Toque em uma opção e o texto fica pronto.</small></p>
+<div class="ops" id="ops"></div><label>Texto do objetivo (pode editar)<textarea id="obj" rows="4" placeholder="Ex: Busco oportunidade como auxiliar administrativo"></textarea></label>
+</div>
+<div class="step" data-t="Experiência" hidden><h3 tabindex="-1">Onde você já trabalhou?</h3><p><small>Vale com carteira, sem carteira, bico ou por conta própria.</small></p>
+<button type="button" class="btn o full" id="nunca">Ainda não trabalhei</button>
+<div id="jobs" style="margin-top:14px"></div><button type="button" class="btn o full" id="addjob">+ Adicionar outro trabalho</button><textarea id="exp" hidden></textarea>
+</div>
+<div class="step" data-t="Estudos" hidden><h3 tabindex="-1">Até onde você estudou?</h3>
+<div class="tags" id="tform"></div><label>Escola e ano (opcional)<textarea id="for" rows="3" placeholder="Ex: Ensino Médio completo&#10;Escola Estadual - 2021"></textarea></label>
+<label>Cursos (opcional)<textarea id="cur" rows="3" placeholder="Ex: Informática Básica&#10;Senac - 40h - 2025"></textarea></label>
+</div>
+<div class="step" data-t="Habilidades" hidden><h3 tabindex="-1">Em que você é bom?</h3><p><small>Toque nas que combinam com você.</small></p>
+<div class="tags" id="tags"></div><label>Suas habilidades (pode escrever outras)<textarea id="hab" rows="2" placeholder="Comunicação, Excel, Organização"></textarea></label>
+<label>Mais alguma coisa que ajude na vaga? (opcional)</label><div class="tags" id="textra"></div><input id="adc" aria-label="Informações adicionais" placeholder="Ou escreva aqui" style="margin-top:10px">
+<div class="two"><label>CNH (opcional)<select id="cnh"><option value="">Não tenho</option><option>A</option><option>B</option><option>AB</option><option>C</option><option>D</option><option>E</option></select></label><label>Idade (opcional)<input id="ida" type="number" inputmode="numeric" min="14" max="99" placeholder="Ex: 22"></label></div>
+<div class="two"><label>Idiomas (opcional)<input id="idi" placeholder="Ex: Inglês básico"></label><label>LinkedIn (opcional)<input id="lnk" placeholder="linkedin.com/in/seunome"></label></div>
+</div>
+<div id="werr" role="alert"></div><div class="nav"><button type="button" class="btn o" id="back">Voltar</button><button type="button" class="btn" id="next">Continuar</button></div>
+</div>
+<aside id="lado" aria-hidden="true"><p>Seu currículo ficando pronto</p><div id="prevl"></div></aside>
+
+<div class="step" id="modelos" data-t="Visual" hidden><h2 tabindex="-1">Escolha o visual do seu currículo</h2><p>Já está com os seus dados. Toque em um modelo para escolher.</p>
+<label class="fotob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="fico"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><img id="fmini" alt="" hidden><span><span id="ftxt">Adicionar minha foto</span><small>Opcional. O Básico e o Primeiro Emprego não usam foto.</small></span><input id="foto" type="file" accept="image/*"></label>
+<div id="fmsg" role="alert" style="color:#b42318;font-weight:600"></div>
+<div class="grid" id="meus"></div>
+<p style="margin-top:18px"><button type="button" class="lnk" id="volta5">Voltar e corrigir meus dados</button></p></div>
+
+<div class="step" id="fim" data-t="Pagamento" hidden><h2 tabindex="-1">Confira e pague</h2><p>Seu currículo sai exatamente assim.</p>
+<div class="pagam"><div class="dir" style="display:grid;gap:16px">
+<div class="box resumo"><div><span><small>Modelo</small><b id="mn"></b></span><b id="mp" class="price"></b></div><div id="lmail"><span><small>O PDF vai para</small><b id="vaimail"></b></span><button type="button" class="lnk" id="corrige">Corrigir dados</button></div><div id="ltroca"><span><small>Quer outro visual?</small></span><button type="button" class="lnk" id="troca">Trocar modelo</button></div></div>
+<div class="box"><div id="pg">
+<label style="margin-top:0">CPF de quem vai pagar<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" autocomplete="off" maxlength="14"></label>
+<small>O Mercado Pago pede o CPF para gerar o Pix. Não guardamos esse número.</small>
 <label class="ck"><input type="checkbox" id="ok"> <span>Li e aceito os <a href="#" onclick="op('term');return false">Termos de Uso</a> e a <a href="#" onclick="op('priv');return false">Política de Privacidade</a>.</span></label>
-<p><button class="btn full" id="pay" type="button">Gerar QR Code Pix</button></p>
+<p style="margin-bottom:0"><button class="btn xl full" id="pay" type="button">Gerar meu Pix</button></p>
 </div>
-<div id="pix"><div class="pagar"><h3>Pague com Pix</h3><p><small>Abra o app do seu banco, escolha Pix e leia o QR Code. Ou use o Pix copia e cola.</small></p>
-<img id="qr" alt="QR Code Pix"><textarea id="code" readonly></textarea>
-<div class="acts"><button class="btn o" id="cp" type="button">Copiar código Pix</button></div></div>
-<p id="st" style="font-weight:600"></p>
+<div id="pix"><div class="pagar"><h3>Falta só pagar o Pix de <span id="vpix"></span></h3>
+<ol class="passos"><li>Copie o código abaixo.</li><li>No app do seu banco, abra Pix e escolha “Pix copia e cola”.</li><li>Pague e volte aqui. O currículo sai na hora.</li></ol>
+<button class="btn xl full" id="cp" type="button">Copiar código Pix</button><textarea id="code" readonly aria-label="Código Pix copia e cola"></textarea>
+<details id="qrb"><summary>Ler o QR Code com outro celular</summary><img id="qr" alt="QR Code Pix"></details></div>
+<p id="st"></p>
 <p id="stmail" aria-live="polite"></p>
-<div class="acts"><button class="btn" id="dl" type="button" disabled>Baixar meu PDF</button><a class="btn wa-btn" id="zapcv" href="#" target="_blank" rel="noopener" style="display:none">Receber no WhatsApp</a></div>
+<div class="acts" id="entrega" style="display:none"><button class="btn xl" id="dl" type="button" disabled>Baixar meu PDF</button><a class="btn xl wa-btn" id="zapcv" href="#" target="_blank" rel="noopener" style="display:none">Receber no WhatsApp</a></div>
 <p id="dica"><small></small></p>
 <p><a class="lnk" id="wabtn" href="#" target="_blank" rel="noopener" style="display:none">Precisa de ajuda? Fale com a gente</a></p>
-<p><button class="lnk" id="novo" type="button">Corrigir dados / gerar novo Pix</button></p></div>
-<div id="msg"></div></div></section>
+<p><button class="lnk" id="novo" type="button">Corrigir dados ou gerar outro Pix</button></p></div>
+<div id="msg" role="alert"></div></div></div>
+<div id="cxprev"><div id="prev"></div><button type="button" class="btn o full" id="vertudo" style="margin-top:10px">Ver o currículo inteiro</button></div></div></div>
+</div>
 </main>
+<div id="barra"><div><p class="so-mod"><span id="bn"></span><b id="bp"></b></p><button type="button" class="btn xl so-mod" id="segue">Quero este</button><button type="button" class="btn xl so-ini comecar">Fazer meu currículo agora</button></div></div>
+<dialog id="grande" aria-label="Modelo em tamanho grande"><div id="gcv"></div><div class="fecha acts"><button type="button" class="btn o" id="gfecha">Fechar</button><button type="button" class="btn" id="gquero">Quero este</button></div></dialog>
 <div id="printarea"></div>
 <footer>Currículo Rápido · Igor Kaik dos Santos<br>Pará, Brasil · Suporte: <a href="https://wa.me/5594992112600">(94) 99211-2600</a><br>
 <button type="button" class="lnk" onclick="op('priv')">Política de Privacidade</button> · <button type="button" class="lnk" onclick="op('term')">Termos de Uso</button></footer>
 
 <dialog id="priv"><h2>Política de Privacidade</h2><p><small>Última atualização: dezembro de 2026</small></p>
 <h3>1. Quem somos</h3><p>O Currículo Rápido é operado por Igor Kaik dos Santos, pessoa física, no Pará. Contato do responsável (controlador) e do encarregado: WhatsApp (94) 99211-2600.</p>
-<h3>2. Dados que coletamos</h3><p>Nome, cidade, bairro, telefone, e-mail, foto (opcional) e as informações profissionais que você digitar. Para gerar o Pix pedimos o seu CPF, que é enviado diretamente à processadora de pagamentos (Mercado Pago) e não fica guardado por nós. Não armazenamos dados bancários.</p>
+<h3>2. Dados que coletamos</h3><p>Nome, cidade, bairro, telefone, e-mail, foto (opcional) e as informações profissionais que você digitar. Para gerar o Pix pedimos o seu CPF, que é enviado diretamente à processadora de pagamentos (Mercado Pago) e não fica guardado por nós. Não armazenamos dados bancários. O que você digita fica salvo no seu próprio aparelho por até 7 dias, para você não perder o que já fez. O CPF não é salvo, e você pode apagar tudo na primeira etapa.</p>
 <h3>3. Para que usamos</h3><p>Montar seu currículo, confirmar o pagamento via Mercado Pago, enviar o PDF para o seu e-mail, liberar o download e o link pelo WhatsApp, prestar suporte e cumprir obrigações legais (Lei 13.709/2018, LGPD).</p>
 <h3>4. Compartilhamento</h3><p>Não vendemos seus dados. Quando você gera o Pix, os dados do currículo são guardados para montar e entregar o PDF: por até 2 dias se o pagamento não for feito e por até 30 dias se for. Depois são apagados sozinhos. Para prestar o serviço, usamos o Mercado Pago (pagamento), a Vercel (hospedagem), o Upstash (banco de dados) e o Gmail (envio do e-mail), que podem processar dados fora do Brasil. Para apagar antes, fale com a gente no WhatsApp.</p><p>O link do PDF abre para qualquer pessoa que o tiver. Compartilhe só com quem você quiser.</p>
 <h3>5. Segurança e menores</h3><p>Usamos conexão segura (HTTPS). Menores de 18 anos devem usar o serviço com autorização de um responsável (ex.: Jovem Aprendiz).</p>
@@ -212,23 +298,14 @@ main>section:nth-of-type(3) .box{padding:14px}
 
 <script>
 const API_URL = "/api";
-const T=[["Primeiro Emprego",5.99],["Jovem Aprendiz",6.99],["Corporativo",7.99],["Criativo",8.99,1],["Moderno",9.99,1],["Currículo Premium",12.99,1]];
-let sel=0;
+// [nome, preço, selo]. A posição é o número do modelo no pedido: não mude a ordem, só some no fim. ORD é a ordem na tela.
+const T=[["Primeiro Emprego",8.99],["Jovem Aprendiz",9.99,"Mais vendido"],["Corporativo",10.99],["Criativo",11.99],["Moderno",12.99],["Currículo Premium",14.99,"Mais completo"],["Básico",7.99]];
+const ORD=[6,0,1,2,3,4,5];
+let sel=1;
 const $=id=>document.getElementById(id),esc=s=>(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const br=n=>"R$ "+n.toFixed(2).replace(".",",");
 $("hp").textContent=br(Math.min(...T.map(t=>t[1])));
 function busy(on){const b=$("pay");b.disabled=on;b.classList.toggle("load",on)}
-let rolagem=0;
-function deslizar(el){
-  cancelAnimationFrame(rolagem);
-  const root=document.documentElement,de=scrollY,para=Math.max(0,Math.min(el.getBoundingClientRect().top+scrollY-12,root.scrollHeight-innerHeight));
-  const dur=Math.min(1400,Math.max(700,Math.abs(para-de)*.45)),evs=["wheel","touchstart","mousedown","keydown"];let t0;
-  const fim=()=>{root.style.scrollBehavior="";evs.forEach(e=>removeEventListener(e,parar))},parar=()=>{cancelAnimationFrame(rolagem);fim()};
-  evs.forEach(e=>addEventListener(e,parar,{passive:true}));root.style.scrollBehavior="auto";
-  const quadro=t=>{if(t0===undefined)t0=t;const p=Math.min(1,(t-t0)/dur),k=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo(0,de+(para-de)*k);if(p<1)rolagem=requestAnimationFrame(quadro);else fim()};
-  rolagem=requestAnimationFrame(quadro)
-}
-function pick(i){if(i!==sel&&$("pix").style.display==="block"){alert("O Pix já foi gerado para o modelo "+T[sel][0]+". Para trocar, toque em Corrigir dados / gerar novo Pix.");return}sel=i;render();deslizar($("dados"))}
 function op(id){$(id).showModal()}
 const SAMPLE={nome:"Maria da Silva",cid:"Parauapebas - PA",bai:"Centro",tel:"(94) 99999-9999",mail:"maria@email.com",foto:"",obj:"Busco minha primeira oportunidade como auxiliar administrativo, com vontade de aprender e crescer junto com a equipe.",exp:"",for:"Ensino Médio - Cursando\nEscola Estadual Modelo - Conclusão em 2026",cur:"Informática Básica\nSenac - 40h - 2025",hab:"Comunicação, Organização, Pontualidade, Informática, Trabalho em equipe",idi:"",adc:""};
 const FULL={...SAMPLE,obj:"Profissional organizada, com experiência em atendimento e rotinas administrativas. Busco uma vaga onde possa contribuir com resultados e evoluir na carreira.",exp:"Auxiliar Administrativo - Comercial Norte\n2022 a 2024\nOrganização de arquivos, atendimento ao público e controle de estoque.\n\nAtendente - Loja Central\n2020 a 2022\nAtendimento ao cliente, caixa e reposição de produtos.",for:"Técnico em Administração\nEscola Técnica Modelo - 2021",cur:"Informática Básica\nSenac - 40h - 2023\n\nAtendimento ao Cliente\nSebrae - 20h - 2022",hab:"Comunicação, Excel, Organização, Pontualidade, Trabalho em equipe, Proatividade",idi:"Português (nativo), Inglês básico",adc:"Disponibilidade para turnos",lnk:"linkedin.com/in/mariasilva",ida:"24",cnh:"B"};
@@ -258,15 +335,51 @@ if(n==5)return `<div class="cv t5"><div class="hd">${img}<h2>${nome}</h2></div><
 if(n==6)return `<div class="cv t6"><div class="main"><h2>${nome}</h2>${sec("Objetivo",ob)}${S("Experiência",ex,"tl")}${S("Formação acadêmica",fo,"sq")}${sec("Informações adicionais",ad)}<div class="sig"><div></div><b>${nome}</b></div></div><aside>${img}<h4>Contato</h4>${ci(d)}${d.hab?`<h4>Habilidades</h4>${bu(d.hab)}`:""}${cu?`<h4>Cursos</h4><div class="sq">${cu}</div>`:""}${idi?`<h4>Idiomas</h4>${bu(d.idi)}`:""}</aside></div>`;
 if(n==4)return `<div class="cv t${n} side"><aside>${img}<h4>Contato</h4><div class="ct">${ctl(d)}</div>${d.hab?`<h4 style="margin-top:26px">Habilidades</h4>${ch(d.hab)}`:""}${idi?`<h4 style="margin-top:26px">Idiomas</h4>${idi}`:""}</aside><div class="main"><h2>${nome}</h2>${sec("Objetivo profissional",blocks(d.obj))}${sec("Experiência profissional",blocks(d.exp))}${sec("Formação acadêmica",blocks(d.for))}${sec("Cursos e qualificações",blocks(d.cur))}${sec("Informações adicionais",blocks(d.adc))}<div class="sig"><div></div><b>${nome}</b></div></div></div>`;
 return `<div class="cv t${n}"><div class="top">${img}<div><h2>${nome}</h2><div class="ct">${ctl(d)}</div></div></div><div class="body">${sec("Objetivo profissional",blocks(d.obj))}${sec("Experiência profissional",n==1?ex:blocks(d.exp))}${sec("Formação acadêmica",blocks(d.for))}${sec("Cursos e qualificações",blocks(d.cur))}${sec("Habilidades",ch(d.hab))}${sec("Idiomas",idi)}${sec("Informações adicionais",blocks(d.adc))}</div></div>`}
-function cur(){return{nome:$("nome").value,cid:$("cid").value,bai:$("bai").value,tel:$("tel").value,mail:$("mail").value,foto:sel===0?"":$("foto").dataset.url||"",obj:$("obj").value,exp:$("exp").value,lnk:$("lnk").value,ida:$("ida").value,cnh:$("cnh").value,for:$("for").value,cur:$("cur").value,hab:$("hab").value,idi:$("idi").value,adc:$("adc").value}}
-function render(){$("foto").closest("label").style.display=sel===0?"none":"";const w=$("prev").clientWidth||794;$("prev").innerHTML=`<div class="pv" style="--z:${Math.min(1,w/794)}">${cv()}</div>`;$("mn").textContent=T[sel][0];$("mp").textContent=br(T[sel][1]);$("vaimail").textContent=$("mail").value.trim()||"seu e-mail";
-document.querySelectorAll(".card").forEach((c,i)=>{c.classList.toggle("sel",i==sel);const b=c.querySelector(".pick");b.className="btn full pick"+(i==sel?"":" o");b.textContent=i==sel?"✓ Modelo selecionado":"Escolher este modelo"})}
-$("tpls").innerHTML=T.map((t,i)=>`<div class="card" onclick="pick(${i})"><div class="thumb"><div class="pv" style="--z:.3">${cv(i==0?SAMPLE:i==5?{...FULL,nome:"Davi Oliveira",mail:"davi@email.com",lnk:"linkedin.com/in/davioliveira",ida:"24",foto:PHOTO[4]}:exemplo(i),i)}</div></div><h3>${t[0]}</h3><span class="price">${br(t[1])}</span>${t[2]?'<span class="rec">Recomendado</span>':""} <button type="button" class="btn o full pick">Escolher este modelo</button></div>`).join("");
-function fit(){document.querySelectorAll(".thumb").forEach(t=>{const z=t.clientWidth/794;t.style.height=Math.round(1123*z)+2+"px";t.firstChild.style.setProperty("--z",z)})}
-fit();window.addEventListener("resize",fit);
-window.addEventListener("resize",render);
-document.querySelectorAll("input,textarea").forEach(e=>e.addEventListener("input",render));
-$("foto").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);$("foto").dataset.url=c.toDataURL("image/jpeg",.85);render()};im.onerror=()=>{$("msg").textContent="Não consegui ler essa foto. Tente outra."};im.src=r.result};r.readAsDataURL(f)};
+const FOTO_NAO=[0,6];
+const CAMPOS=["nome","tel","mail","cid","bai","obj","for","cur","hab","idi","lnk","ida","cnh","adc"];
+function dados(i){const d={exp:$("exp").value};CAMPOS.forEach(c=>d[c]=$(c).value);d.foto=FOTO_NAO.includes(i)?"":$("foto").dataset.url||"";return d}
+function cur(){return dados(sel)}
+
+const exemploDe=i=>i===6?{...FULL,foto:""}:i===0?SAMPLE:i===5?{...FULL,nome:"Davi Oliveira",mail:"davi@email.com",lnk:"linkedin.com/in/davioliveira",ida:"24",foto:PHOTO[4]}:exemplo(i);
+const cartao=(i,d)=>`<div role="button" tabindex="0" class="card" data-i="${i}" aria-label="${T[i][0]}, ${br(T[i][1])}"><div class="thumb"><div class="pv" style="--z:.3">${cv(d,i)}</div></div>${T[i][2]?`<span class="selo">${T[i][2]}</span>`:""}<h3>${T[i][0]}</h3><span class="price">${br(T[i][1])}</span></div>`;
+$("tpls").innerHTML=ORD.map(i=>cartao(i,exemploDe(i))).join("");
+document.querySelectorAll("[data-v]").forEach(e=>{const i=+e.dataset.v;e.innerHTML=`<div class="pv">${cv(exemploDe(i),i)}</div>`});
+function tocar(caixa,fn){caixa.addEventListener("click",e=>{const c=e.target.closest(".card");if(c&&!e.target.closest(".ver"))fn(+c.dataset.i)});
+caixa.addEventListener("keydown",e=>{const c=e.target.closest(".card");if(c&&e.target===c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();fn(+c.dataset.i)}})}
+tocar($("tpls"),i=>{pick(i);ir(0)});
+tocar($("meus"),i=>pick(i));
+function pick(i){sel=i;render();rascunho()}
+
+function fit(){document.querySelectorAll(".thumb").forEach(t=>{if(!t.clientWidth)return;const z=t.clientWidth/794;t.style.height=Math.round(1123*z)+"px";t.firstChild.style.setProperty("--z",z)})}
+function desenha(alvo){const w=alvo.clientWidth;if(w)alvo.innerHTML=`<div class="pv" style="--z:${Math.min(1,w/794)}">${cv()}</div>`}
+function render(){
+$("mn").textContent=$("bn").textContent=T[sel][0];$("mp").textContent=$("bp").textContent=br(T[sel][1]);
+$("pay").textContent="Gerar meu Pix de "+br(T[sel][1]);$("vaimail").textContent=$("mail").value.trim()||"seu e-mail";
+$("cxprev").style.display=$("nome").value.trim()?"":"none";
+document.querySelectorAll("#meus .card").forEach(c=>{const s=+c.dataset.i===sel;c.classList.toggle("sel",s);c.setAttribute("aria-pressed",s)});
+if(passo>=0&&passo<5)desenha($("prevl"));if(passo===6)desenha($("prev"))}
+addEventListener("resize",()=>{fit();render()});
+document.querySelectorAll("#wiz input,#wiz textarea,#wiz select").forEach(e=>e.addEventListener("input",()=>{render();rascunho()}));
+
+$("foto").onchange=e=>{const f=e.target.files[0];if(!f)return;$("fmsg").textContent="";const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);poeFoto(c.toDataURL("image/jpeg",.85));mostraModelos();rascunho()};im.onerror=()=>{$("fmsg").textContent="Não consegui ler essa foto. Tente outra."};im.src=r.result};r.readAsDataURL(f)};
+function poeFoto(u){$("foto").dataset.url=u||"";$("fmini").hidden=!u;$("fico").style.display=u?"none":"";if(u)$("fmini").src=u;$("ftxt").textContent=u?"Trocar minha foto":"Adicionar minha foto"}
+function mostraModelos(){$("meus").innerHTML=ORD.map(i=>cartao(i,dados(i)).replace(/<\/div>$/,`<button type="button" class="lnk ver" data-g="${i}">Ver grande</button></div>`)).join("");fit();render()}
+$("meus").addEventListener("click",e=>{const b=e.target.closest(".ver");if(!b)return;pick(+b.dataset.g);const g=$("gcv");$("grande").showModal();const z=Math.min(1,g.clientWidth/794);g.innerHTML=`<div class="pv" style="--z:${z}">${cv()}</div>`;$("grande").scrollTop=0});
+$("gfecha").onclick=()=>$("grande").close();$("gquero").onclick=()=>{$("grande").close();ir(6)};
+$("vertudo").onclick=()=>{const t=$("prev").classList.toggle("tudo");$("vertudo").textContent=t?"Mostrar menos":"Ver o currículo inteiro"};
+
+// Rascunho no próprio aparelho por 7 dias: quem sai no meio não perde o que preencheu. O CPF nunca entra.
+const DIAS7=7*24*60*60*1000;let rT=0,restaurando=false;
+function rascunho(){if(restaurando)return;clearTimeout(rT);rT=setTimeout(()=>{const d={t:Date.now(),sel,c:{},foto:$("foto").dataset.url||"",jobs:[...document.querySelectorAll(".job")].map(j=>Object.fromEntries(["cargo","emp","faz","tipo","ini","fi"].map(k=>[k,j.querySelector("."+k).value])))};
+CAMPOS.forEach(c=>d.c[c]=$(c).value);if(!Object.values(d.c).some(v=>v))return;
+try{localStorage.setItem("rascunho",JSON.stringify(d))}catch(e){try{localStorage.setItem("rascunho",JSON.stringify({...d,foto:""}))}catch(e){}}},400)}
+function apagaRascunho(){clearTimeout(rT);try{localStorage.removeItem("rascunho")}catch(e){}}
+function restaura(){let d;try{d=JSON.parse(localStorage.getItem("rascunho"))}catch(e){}
+if(!d||Date.now()-d.t>DIAS7){apagaRascunho();return false}
+restaurando=true;CAMPOS.forEach(c=>{if(d.c&&d.c[c]!=null)$(c).value=d.c[c]});if(T[d.sel])sel=d.sel;poeFoto(d.foto);
+$("jobs").innerHTML="";(d.jobs&&d.jobs.length?d.jobs:[{}]).forEach(addJob);juntaExp();marca();marcaT();restaurando=false;return true}
+$("limpar").onclick=()=>{if(!confirm("Apagar tudo o que você preencheu neste aparelho?"))return;limpaTudo();ir(0)};
+function limpaTudo(){restaurando=true;CAMPOS.forEach(c=>$(c).value="");poeFoto("");$("jobs").innerHTML="";addJob();juntaExp();marca();marcaT();restaurando=false;apagaRascunho();$("limpar").hidden=true}
 
 const onlyD=v=>(v||"").replace(/\D/g,"");
 const fmtCpf=v=>{v=onlyD(v).slice(0,11);return v.replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d)/,"$1.$2").replace(/(\d{3})(\d{1,2})$/,"$1-$2")};
@@ -276,21 +389,22 @@ async function api(p,b){const r=await fetch(API_URL+p,b?{method:"POST",headers:{
 let pollT=null,pollEnd=0;
 $("cpf").addEventListener("input",e=>{e.target.value=fmtCpf(e.target.value)});
 $("tel").addEventListener("input",e=>{e.target.value=fmtTel(e.target.value)});
-$("cp").onclick=async()=>{const t=$("code");try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand("copy")}$("cp").textContent="Código copiado!";setTimeout(()=>$("cp").textContent="Copiar código Pix",2500)};
+$("cp").onclick=async()=>{const t=$("code");try{await navigator.clipboard.writeText(t.value)}catch(e){t.select();document.execCommand("copy")}$("cp").textContent="Código copiado! Agora abra seu banco";setTimeout(()=>$("cp").textContent="Copiar código Pix",6000)};
 function stopPoll(){if(pollT){clearTimeout(pollT);pollT=null}}
-$("novo").onclick=()=>{stopPoll();$("pix").style.display="none";$("pg").style.display="block";busy(false);$("msg").textContent="";$("st").textContent="";limpaEntrega();guardar(null)};
+function fechaPix(){stopPoll();pixAberto=false;$("pix").style.display="none";$("pg").style.display="";$("corrige").style.display=$("ltroca").style.display="";busy(false);$("msg").textContent="";$("st").textContent="";limpaEntrega();guardar(null)}
+$("novo").onclick=()=>{const pago=$("pix").classList.contains("pago");fechaPix();if(pago){limpaTudo();$("cpf").value="";$("ok").checked=false;ir(0)}else ir($("nome").value.trim()?6:0)};
 
 // Guarda o pedido no aparelho: no celular, ir ao app do banco pode recarregar a página.
 function guardar(p){try{p?localStorage.setItem("pedido",JSON.stringify(p)):localStorage.removeItem("pedido")}catch(e){}}
 function guardado(){try{return JSON.parse(localStorage.getItem("pedido"))}catch(e){return null}}
 
 let pdfUrl="";
-function limpaEntrega(){pdfUrl="";$("pix").classList.remove("pago");$("dl").disabled=true;$("stmail").textContent="";$("dica").firstChild.textContent="";$("zapcv").style.display=$("wabtn").style.display="none"}
+function limpaEntrega(){pdfUrl="";$("pix").classList.remove("pago");$("dl").disabled=true;$("stmail").textContent="";$("dica").firstChild.textContent="";$("zapcv").style.display=$("wabtn").style.display=$("entrega").style.display="none";$("novo").textContent="Corrigir dados ou gerar outro Pix"}
 
 // r.status "pago": o servidor tem o PDF. "entregue": só confirmou o Pix, e o PDF sai pela impressão do navegador.
 function fim(r,id){
   stopPoll();
-  $("pix").classList.add("pago");$("dl").disabled=false;
+  $("pix").classList.add("pago");$("dl").disabled=false;$("entrega").style.display="";$("novo").textContent="Fazer outro currículo";apagaRascunho();
   $("st").style.color="#0a7a3a";
   $("st").textContent="✅ Pagamento confirmado!";
   $("wabtn").href="https://wa.me/5594992112600?text="+encodeURIComponent("Olá! Paguei meu currículo no site (código: "+id+") e preciso de ajuda.");
@@ -321,49 +435,58 @@ async function poll(id){if(Date.now()>pollEnd){$("st").textContent="O tempo do P
 try{const r=await api("/status?id="+encodeURIComponent(id));
 if(r.status==="pago"||r.status==="entregue"){fim(r,id);return}
 if(r.status==="expirado"){$("novo").click();return}
-$("st").style.color="";$("st").textContent="Aguardando o pagamento do Pix..."}catch(e){}
+$("st").style.color="";$("st").textContent="Aguardando o pagamento..."}catch(e){}
 pollT=setTimeout(()=>poll(id),4000)}
 
 function abrirPix(p){
-$("qr").src=p.qr?"data:image/png;base64,"+p.qr:"";$("qr").style.display=p.qr?"inline-block":"none";$("code").value=p.pix;
-limpaEntrega();$("pg").style.display="none";$("pix").style.display="block";$("st").style.color="";$("st").textContent="Aguardando o pagamento do Pix...";
-$("pay").classList.remove("load");$("pix").scrollIntoView({behavior:"smooth"});pollEnd=p.ate;poll(p.id)}
+pixAberto=true;$("vpix").textContent=br(p.valor||T[p.modelo][1]);$("mp").textContent=$("vpix").textContent;
+$("qr").src=p.qr?"data:image/png;base64,"+p.qr:"";$("qrb").style.display=p.qr?"":"none";$("qrb").open=innerWidth>=900;$("code").value=p.pix;
+limpaEntrega();$("pg").style.display="none";$("corrige").style.display=$("ltroca").style.display="none";$("pix").style.display="block";$("st").style.color="";$("st").textContent="Aguardando o pagamento...";
+$("pay").classList.remove("load");$("pix").scrollIntoView({block:"center"});pollEnd=p.ate;poll(p.id)}
 
 $("pay").onclick=async()=>{const m=$("msg");m.style.color="";m.textContent="";
-if(!$("nome").value.trim()){m.textContent="Preencha seu nome completo.";return}
-if(onlyD($("tel").value).length<10){m.textContent="Informe um telefone com DDD.";return}
-if(!/^\S+@\S+\.\S+$/.test($("mail").value.trim())){m.textContent="Informe um e-mail válido.";return}
-if(!cpfOk($("cpf").value)){m.textContent="Digite um CPF válido para gerar o Pix.";return}
-if(!$("ok").checked){m.textContent="Aceite os Termos e a Política de Privacidade.";return}
+const e0=erroDados();if(e0){m.textContent=e0[0]+" Toque em Corrigir dados.";return}
+if(!cpfOk($("cpf").value)){m.textContent="Digite um CPF válido para gerar o Pix.";$("cpf").focus();return}
+if(!$("ok").checked){m.textContent="Marque que aceita os Termos e a Política de Privacidade.";$("ok").focus();return}
 const c=cur();if(!(c.obj+c.exp+c.for+c.cur+c.hab).trim()&&!confirm("Seu currículo está só com nome e contato. Quer continuar assim? Você pode voltar e preencher mais campos.")){return}
 busy(true);m.style.color="var(--m)";m.textContent="Gerando o Pix...";
 try{const d=await api("/criar-pix",{modelo:sel,dados:c,cpf:onlyD($("cpf").value),aceite:true});
 if(!d.id||!d.qr_code)throw new Error("");
-const p={id:d.id,pix:d.qr_code,qr:d.qr_base64,modelo:sel,ate:Date.now()+60*60*1000};
+const p={id:d.id,pix:d.qr_code,qr:d.qr_base64,modelo:sel,valor:d.valor,ate:Date.now()+60*60*1000};
 if(!/^\d+$/.test(d.id))guardar(p);
 m.textContent="";abrirPix(p)
 }catch(e){busy(false);m.style.color="";m.textContent=e.message||"Não foi possível gerar o Pix. Tente de novo ou chame o suporte."}};
 
 $("dl").onclick=async()=>{if(pdfUrl){location.href=pdfUrl+"&baixar=1";return}render();$("printarea").innerHTML=cv(cur(),sel);try{await document.fonts.ready}catch(e){}window.print()};
 document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
-render();
 
-// Formulário em etapas
-const steps=[...document.querySelectorAll(".step")];let passo=0;
-function ir(n,rolar){passo=Math.max(0,Math.min(steps.length-1,n));
-steps.forEach((e,i)=>e.hidden=i!==passo);
-$("pt").textContent=`Passo ${passo+1} de ${steps.length}`;$("pn").textContent=steps[passo].dataset.t;$("bar").value=passo+1;
-$("back").hidden=passo===0;$("next").hidden=passo===steps.length-1;$("werr").textContent="";
-document.body.classList.toggle("rev",passo===steps.length-1);render();
-if(rolar){$("dados").scrollIntoView();steps[passo].querySelector("h3").focus({preventScroll:true})}}
-function erro(){
-if(passo===0){if(!$("nome").value.trim())return["Preencha seu nome completo.","nome"];
-if(onlyD($("tel").value).length<10)return["Informe um telefone com DDD.","tel"];
-if(!/^\S+@\S+\.\S+$/.test($("mail").value.trim()))return["Informe um e-mail válido.","mail"]}
+// Telas: -1 início, 0 a 4 perguntas, 5 modelos, 6 pagamento. O botão voltar do celular volta uma tela.
+const steps=[...document.querySelectorAll(".step")];let passo=-1,pixAberto=false;
+const marcaHist=(n,troca)=>{try{history[troca?"replaceState":"pushState"]({passo:n},"")}catch(e){}};
+function ir(n,hist=true){
+if(pixAberto&&n!==6){if(!hist)marcaHist(6);return}
+if(n>5&&erroDados())n=0;
+const mudou=n!==passo;passo=n;document.body.dataset.tela=n<0?"inicio":n<5?"form":n===5?"modelos":"pagar";
+steps.forEach((e,i)=>e.hidden=i!==n);$("werr").textContent="";
+if(n>=0&&n<5){$("pt").textContent=`Etapa ${n+1} de 7`;$("pn").textContent=steps[n].dataset.t;$("bar").value=n+1;$("next").textContent=n===4?"Escolher o visual":"Continuar"}
+if(n===5)mostraModelos();
+fit();render();
+if(hist&&mudou)marcaHist(n);
+if(mudou){scrollTo({top:0,behavior:"instant"});if(n>=0){const t=steps[n].querySelector("h2,h3");if(t)t.focus({preventScroll:true})}}}
+addEventListener("popstate",e=>ir(e.state&&e.state.passo!=null?e.state.passo:-1,false));
+document.querySelectorAll(".comecar").forEach(b=>b.onclick=()=>ir(0));
+$("casa").onclick=e=>{e.preventDefault();ir(-1)};
+$("segue").onclick=()=>ir(6);$("volta5").onclick=$("corrige").onclick=()=>ir(0);$("troca").onclick=()=>ir(5);
+
+function erroDados(){if(!$("nome").value.trim())return["Preencha seu nome completo.","nome"];
+if(onlyD($("tel").value).length<10)return["Informe seu WhatsApp com DDD.","tel"];
+if(!/^\S+@\S+\.\S+$/.test($("mail").value.trim()))return["Informe um e-mail válido. É nele que o currículo chega.","mail"]}
+function erro(){if(passo===0)return erroDados();
 if(passo===2){for(const j of document.querySelectorAll(".job")){const v=k=>j.querySelector("."+k).value.trim();
 if(!v("cargo")&&(v("emp")||v("faz")||v("ini")||v("fi")))return["Informe o cargo ou remova este trabalho.",j.querySelector(".cargo")]}}}
-$("next").onclick=()=>{const e=erro();if(e){$("werr").textContent=e[0];(typeof e[1]=="string"?$(e[1]):e[1]).focus();return}ir(passo+1,true)};
-$("back").onclick=()=>ir(passo-1,true);
+$("next").onclick=()=>{const e=erro();if(e){$("werr").textContent=e[0];(typeof e[1]=="string"?$(e[1]):e[1]).focus();return}ir(passo+1)};
+$("back").onclick=()=>ir(passo-1);
+$("nunca").onclick=()=>{$("jobs").innerHTML="";addJob();juntaExp();ir(3)};
 
 const OBJ=[["Primeiro emprego","Procuro minha primeira oportunidade de trabalho. Tenho vontade de aprender, sou responsável e quero contribuir com a equipe."],
 ["Já tenho experiência","Procuro uma nova oportunidade em que eu possa aplicar minha experiência, contribuir com bons resultados e continuar crescendo."],
@@ -371,33 +494,56 @@ const OBJ=[["Primeiro emprego","Procuro minha primeira oportunidade de trabalho.
 ["Qualquer oportunidade","Procuro uma oportunidade de trabalho em que eu possa aprender, colaborar com a equipe e atuar com responsabilidade."]];
 $("ops").innerHTML=OBJ.map(o=>`<button type="button" class="op" aria-pressed="false">${o[0]}</button>`).join("");
 const ops=[...document.querySelectorAll(".op")],marca=()=>ops.forEach((b,i)=>b.setAttribute("aria-pressed",$("obj").value===OBJ[i][1]));
-ops.forEach((b,i)=>b.onclick=()=>{const v=$("obj").value.trim();if(v&&!OBJ.some(o=>o[1]===v)&&!confirm("Trocar o texto que você escreveu por este texto pronto?"))return;$("obj").value=OBJ[i][1];marca();render()});
+ops.forEach((b,i)=>b.onclick=()=>{const v=$("obj").value.trim();if(v&&!OBJ.some(o=>o[1]===v)&&!confirm("Trocar o texto que você escreveu por este texto pronto?"))return;$("obj").value=OBJ[i][1];marca();render();rascunho()});
 $("obj").addEventListener("input",marca);
-
 const HABS=["Comunicação","Trabalho em equipe","Organização","Pontualidade","Responsabilidade","Atendimento ao cliente","Informática básica","Vendas","Proatividade","Facilidade para aprender"];
 const lista=()=>$("hab").value.split(/[,;\n]/).map(x=>x.trim()).filter(Boolean);
 $("tags").innerHTML=HABS.map(h=>`<button type="button" class="tag">${h}</button>`).join("");
-const tags=[...document.querySelectorAll(".tag")],marcaT=()=>{const a=lista();tags.forEach(b=>b.setAttribute("aria-pressed",a.includes(b.textContent)))};
-tags.forEach(b=>b.onclick=()=>{const a=lista(),h=b.textContent,k=a.indexOf(h);k<0?a.push(h):a.splice(k,1);$("hab").value=a.join(", ");marcaT();render()});
-$("hab").addEventListener("input",marcaT);marcaT();
+const tags=[...document.querySelectorAll("#tags .tag")],marcaH=()=>{const a=lista();tags.forEach(b=>b.setAttribute("aria-pressed",a.includes(b.textContent)))};
+tags.forEach(b=>b.onclick=()=>{const a=lista(),h=b.textContent,k=a.indexOf(h);k<0?a.push(h):a.splice(k,1);$("hab").value=a.join(", ");marcaH();render();rascunho()});
+$("hab").addEventListener("input",marcaH);marcaH();
+
+// Estudos: o toque troca a primeira linha e mantém escola e ano que a pessoa escreveu.
+const ESC=["Ensino Médio completo","Ensino Médio cursando","Ensino Fundamental completo","Ensino Fundamental incompleto","Curso técnico completo","Faculdade cursando","Faculdade completa"];
+$("tform").innerHTML=ESC.map(h=>`<button type="button" class="tag">${h}</button>`).join("");
+const tf=[...$("tform").children],marcaF=()=>{const l=$("for").value.split("\n")[0].trim();tf.forEach(b=>b.setAttribute("aria-pressed",l===b.textContent))};
+tf.forEach(b=>b.onclick=()=>{const l=$("for").value.split("\n"),p=l[0].trim();if(ESC.includes(p)||!p)l[0]=p===b.textContent?"":b.textContent;else l.unshift(b.textContent);$("for").value=l.join("\n").replace(/^\n+/,"");marcaF();render();rascunho()});
+$("for").addEventListener("input",marcaF);
+
+const EXT=["Disponibilidade de horário","Início imediato","Disponível nos fins de semana","Moto própria","Carro próprio","Disponível para viajar"];
+$("textra").innerHTML=EXT.map(h=>`<button type="button" class="tag">${h}</button>`).join("");
+const te=[...$("textra").children],listaE=()=>$("adc").value.split(",").map(x=>x.trim()).filter(Boolean),marcaE=()=>{const a=listaE();te.forEach(b=>b.setAttribute("aria-pressed",a.includes(b.textContent)))};
+te.forEach(b=>b.onclick=()=>{const a=listaE(),k=a.indexOf(b.textContent);k<0?a.push(b.textContent):a.splice(k,1);$("adc").value=a.join(", ");marcaE();render();rascunho()});
+$("adc").addEventListener("input",marcaE);
+function marcaT(){marcaH();marcaF();marcaE()}
+
+// Sugestões de atividades por cargo. A pessoa apaga o que não fazia.
+const ATV=[[/caixa/i,"Operava o caixa e recebia pagamentos\nConferia valores no início e no fim do turno\nAtendia os clientes"],[/vend|loja|balcon/i,"Atendia e orientava os clientes\nFazia vendas e acompanhava os pedidos\nOrganizava os produtos da loja"],[/atend|recep|telefon/i,"Atendia o público pessoalmente e por telefone\nTirava dúvidas e registrava os pedidos\nOrganizava a agenda e os cadastros"],[/admin|escrit|secret/i,"Organizava documentos e arquivos\nAtualizava planilhas e cadastros\nDava apoio às rotinas do setor"],[/estoq|almox|dep[oó]sito|repos/i,"Recebia e conferia mercadorias\nOrganizava e repunha os produtos\nControlava entradas e saídas"],[/motorist|entregad|motoboy/i,"Fazia entregas nos prazos combinados\nConferia a carga e os documentos\nCuidava da limpeza e da conservação do veículo"],[/limpeza|servi[cç]os gerais|zelad|dom[eé]stic|diarist/i,"Fazia a limpeza e a organização dos ambientes\nControlava os materiais de limpeza\nSeguia as normas de segurança"],[/cozinh|gar[cç]o|lanch|pizza|padar|churr/i,"Preparava e organizava os alimentos\nMantinha a higiene do local\nAtendia os pedidos dos clientes"],[/pedreir|servente|obra|pintor|carpint|constru/i,"Trabalhava em obras e reformas\nPreparava e transportava materiais\nUsava equipamentos de proteção"],[/mec[aâ]n|borrach|eletric|sold|manuten|oper/i,"Fazia manutenção preventiva e corretiva\nIdentificava defeitos e trocava peças\nSeguia as normas de segurança"],[/bab[aá]|cuidad|enferm/i,"Cuidava da rotina e da alimentação\nAcompanhava horários e atividades\nMantinha o ambiente limpo e seguro"],[/seguran|vigi|porteir/i,"Controlava a entrada e a saída de pessoas\nFazia rondas no local\nRegistrava ocorrências"]];
+const ATV0="Realizava as tarefas do dia a dia do setor\nTrabalhava em equipe\nCumpria horários e metas";
 
 function juntaExp(){$("exp").value=[...document.querySelectorAll(".job")].map(j=>{const v=k=>j.querySelector("."+k).value.trim();
 const topo=[v("cargo"),v("emp")].filter(Boolean).join(" - ");if(!v("cargo"))return"";
 const tipo=v("tipo"),ini=v("ini"),f=v("fi");
 const data=tipo==="atual"?(ini?ini+" - Atual":"Atual"):tipo==="datas"?[ini,f].filter(Boolean).join(" a "):"";
 const faz=v("faz").split("\n").map(x=>x.replace(/^[\s•*-]+/,"").replace(/[.\s]+$/,"")).filter(Boolean);
-return[topo,data,...faz].filter(Boolean).join("\n")}).filter(Boolean).join("\n\n");render()}
-function addJob(){const j=document.createElement("div");j.className="job";
+return[topo,data,...faz].filter(Boolean).join("\n")}).filter(Boolean).join("\n\n");render();rascunho()}
+function addJob(d={}){const j=document.createElement("div");j.className="job";
 j.innerHTML=`<label>Cargo<input class="cargo" placeholder="Ex: Atendente, Vendedor"></label><label>Empresa (opcional)<input class="emp" placeholder="Ex: nome da loja ou Autônomo"></label>
-<label>O que você fazia? (um item por linha)<textarea class="faz" rows="3" placeholder="Atendia os clientes&#10;Organizava os produtos"></textarea></label>
+<label>O que você fazia? (um item por linha)<textarea class="faz" rows="3" placeholder="Atendia os clientes&#10;Organizava os produtos"></textarea></label><button type="button" class="lnk sug">Sugerir atividades para mim</button>
 <label>Período<select class="tipo"><option value="datas">Sei as datas</option><option value="atual">Trabalho atual</option><option value="sem">Não lembro as datas</option></select></label>
 <div class="two datas"><label>Início<input class="ini" placeholder="Ex: 01/2022"></label><label class="lf">Fim<input class="fi" placeholder="Ex: 12/2024"></label></div>
 <button type="button" class="lnk rm">Remover este trabalho</button>`;
 j.addEventListener("input",juntaExp);
 j.querySelector(".tipo").addEventListener("change",e=>{const t=e.target.value;j.querySelector(".datas").style.display=t==="sem"?"none":"";j.querySelector(".lf").style.display=t==="atual"?"none":"";juntaExp()});
-j.querySelector(".rm").onclick=()=>{j.remove();juntaExp()};$("jobs").appendChild(j)}
-$("addjob").onclick=addJob;addJob();
+j.querySelector(".sug").onclick=()=>{const a=j.querySelector(".faz"),x=ATV.find(x=>x[0].test(j.querySelector(".cargo").value));if(a.value.trim()&&!confirm("Trocar o que você escreveu pela sugestão?"))return;a.value=x?x[1]:ATV0;juntaExp();a.focus()};
+j.querySelector(".rm").onclick=()=>{j.remove();juntaExp()};$("jobs").appendChild(j);["cargo","emp","faz","tipo","ini","fi"].forEach(k=>{if(d[k]!=null&&d[k]!=="")j.querySelector("."+k).value=d[k]});if(d.tipo)j.querySelector(".tipo").dispatchEvent(new Event("change"))}
+$("addjob").onclick=()=>{addJob();$("jobs").lastElementChild.querySelector(".cargo").focus()};
+
+try{history.replaceState({passo:-1},"")}catch(e){}
+addJob();marcaT();
+const temRasc=restaura();$("limpar").hidden=!temRasc;
 const aberto=guardado();
-if(aberto&&aberto.ate>Date.now()-24*60*60*1000){sel=aberto.modelo;ir(steps.length-1);busy(true);abrirPix({...aberto,ate:Math.max(aberto.ate,Date.now()+10*60*1000)})}
-else ir(0);
+if(aberto&&T[aberto.modelo]&&aberto.ate>Date.now()-24*60*60*1000){sel=aberto.modelo;document.body.dataset.tela="pagar";passo=6;steps.forEach((e,i)=>e.hidden=i!==6);marcaHist(6);render();busy(true);abrirPix({...aberto,ate:Math.max(aberto.ate,Date.now()+10*60*1000)})}
+else ir(-1,false);
+try{new IntersectionObserver(e=>document.body.classList.toggle("barra-ini",!e[0].isIntersecting&&e[0].boundingClientRect.top<0)).observe($("cta"))}catch(e){}
 </script></body></html>
