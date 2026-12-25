@@ -174,7 +174,7 @@ body[data-tela=inicio] #barra .btn{flex:1}
 .pagam{display:grid;gap:16px}#prev{overflow:hidden;border:1.5px solid var(--l);border-radius:12px;max-height:300px;position:relative}#prev.tudo{max-height:none}
 #fim .box{margin:0}#pix h3{margin:0 0 4px;font-size:22px}#pix textarea{height:64px}#pix .passos{text-align:left;margin:14px 0;padding-left:22px;color:var(--m)}
 #qrb summary{cursor:pointer;font-weight:700;color:var(--b);padding:10px 0}#st{font-weight:700}
-#pix.pago #qrb,#pix.pago .passos{display:none}
+body.pago .resumo{display:none!important}
 #grande{padding:14px;max-width:820px}#grande .fecha{position:sticky;bottom:0;padding-top:12px;background:#fff}
 
 @media(max-width:899px){body.barra-ini[data-tela=inicio] #barra{display:block}#lado{display:none!important}}
@@ -250,7 +250,7 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 <div class="grid" id="meus"></div>
 <p style="margin-top:18px"><button type="button" class="lnk" id="volta5">Voltar e corrigir meus dados</button></p></div>
 
-<div class="step" id="fim" data-t="Pagamento" hidden><h2 tabindex="-1">Confira e pague</h2><p>Seu currículo sai exatamente assim.</p>
+<div class="step" id="fim" data-t="Pagamento" hidden><h2 tabindex="-1" id="tfim">Confira e pague</h2><p id="sfim">Seu currículo sai exatamente assim.</p>
 <div class="pagam"><div class="dir" style="display:grid;gap:16px">
 <div class="box resumo"><div><span><small>Modelo</small><b id="mn"></b></span><b id="mp" class="price"></b></div><div id="lmail"><span><small>O PDF vai para</small><b id="vaimail"></b></span><button type="button" class="lnk" id="corrige">Corrigir dados</button></div><div id="ltroca"><span><small>Quer outro visual?</small></span><button type="button" class="lnk" id="troca">Trocar modelo</button></div></div>
 <div class="box"><div id="pg">
@@ -259,7 +259,7 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 <label class="ck"><input type="checkbox" id="ok"> <span>Li e aceito os <a href="#" onclick="op('term');return false">Termos de Uso</a> e a <a href="#" onclick="op('priv');return false">Política de Privacidade</a>.</span></label>
 <p style="margin-bottom:0"><button class="btn xl full" id="pay" type="button">Gerar meu Pix</button></p>
 </div>
-<div id="pix"><div class="pagar"><h3>Falta só pagar o Pix de <span id="vpix"></span></h3>
+<div id="pix"><div class="pagar"><h3>Falta só pagar o Pix<span id="vpix"></span></h3>
 <ol class="passos"><li>Copie o código abaixo.</li><li>No app do seu banco, abra Pix e escolha “Pix copia e cola”.</li><li>Pague e volte aqui. O currículo sai na hora.</li></ol>
 <button class="btn xl full" id="cp" type="button">Copiar código Pix</button><textarea id="code" readonly aria-label="Código Pix copia e cola"></textarea>
 <details id="qrb"><summary>Ler o QR Code com outro celular</summary><img id="qr" alt="QR Code Pix"></details></div>
@@ -399,12 +399,12 @@ function guardar(p){try{p?localStorage.setItem("pedido",JSON.stringify(p)):local
 function guardado(){try{return JSON.parse(localStorage.getItem("pedido"))}catch(e){return null}}
 
 let pdfUrl="";
-function limpaEntrega(){pdfUrl="";$("pix").classList.remove("pago");$("dl").disabled=true;$("stmail").textContent="";$("dica").firstChild.textContent="";$("zapcv").style.display=$("wabtn").style.display=$("entrega").style.display="none";$("novo").textContent="Corrigir dados ou gerar outro Pix"}
+function limpaEntrega(){pdfUrl="";$("pix").classList.remove("pago");$("dl").disabled=true;$("stmail").textContent="";$("dica").firstChild.textContent="";$("zapcv").style.display=$("wabtn").style.display=$("entrega").style.display="none";$("novo").textContent="Corrigir dados ou gerar outro Pix";document.body.classList.remove("pago");$("tfim").textContent="Confira e pague";$("sfim").textContent="Seu currículo sai exatamente assim.";$("lmail").style.display=""}
 
 // r.status "pago": o servidor tem o PDF. "entregue": só confirmou o Pix, e o PDF sai pela impressão do navegador.
 function fim(r,id){
   stopPoll();
-  $("pix").classList.add("pago");$("dl").disabled=false;$("entrega").style.display="";$("novo").textContent="Fazer outro currículo";apagaRascunho();
+  $("pix").classList.add("pago");$("dl").disabled=false;$("entrega").style.display="";$("novo").textContent="Fazer outro currículo";document.body.classList.add("pago");$("tfim").textContent="Seu currículo está pronto";$("sfim").textContent="Guarde o PDF no celular e já pode enviar para as empresas.";apagaRascunho();
   $("st").style.color="#0a7a3a";
   $("st").textContent="✅ Pagamento confirmado!";
   $("wabtn").href="https://wa.me/5594992112600?text="+encodeURIComponent("Olá! Paguei meu currículo no site (código: "+id+") e preciso de ajuda.");
@@ -439,9 +439,9 @@ $("st").style.color="";$("st").textContent="Aguardando o pagamento..."}catch(e){
 pollT=setTimeout(()=>poll(id),4000)}
 
 function abrirPix(p){
-pixAberto=true;$("vpix").textContent=br(p.valor||T[p.modelo][1]);$("mp").textContent=$("vpix").textContent;
+pixAberto=true;limpaEntrega();$("vpix").textContent=p.valor?" de "+br(p.valor):"";$("mp").textContent=p.valor?br(p.valor):"";$("lmail").style.display=$("mail").value.trim()?"":"none";
 $("qr").src=p.qr?"data:image/png;base64,"+p.qr:"";$("qrb").style.display=p.qr?"":"none";$("qrb").open=innerWidth>=900;$("code").value=p.pix;
-limpaEntrega();$("pg").style.display="none";$("corrige").style.display=$("ltroca").style.display="none";$("pix").style.display="block";$("st").style.color="";$("st").textContent="Aguardando o pagamento...";
+$("pg").style.display="none";$("corrige").style.display=$("ltroca").style.display="none";$("pix").style.display="block";$("st").style.color="";$("st").textContent="Aguardando o pagamento...";
 $("pay").classList.remove("load");$("pix").scrollIntoView({block:"center"});pollEnd=p.ate;poll(p.id)}
 
 $("pay").onclick=async()=>{const m=$("msg");m.style.color="";m.textContent="";
