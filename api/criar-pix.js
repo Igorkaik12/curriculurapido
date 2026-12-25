@@ -6,12 +6,13 @@ import { limparDados, salvarPedido, siteUrl } from "./_lib/pedidos.js";
 // Para mudar um valor, altere aqui E também no index.html (lista T).
 const MODELOS = [
   { nome: "Primeiro Emprego", preco: 8.99 },
-  { nome: "Jovem Aprendiz", preco: 9.99 },
+  { nome: "Profissional", preco: 9.99 },
   { nome: "Corporativo", preco: 10.99 },
   { nome: "Criativo", preco: 11.99 },
   { nome: "Moderno", preco: 12.99 },
   { nome: "Currículo Premium", preco: 14.99 },
   { nome: "Básico", preco: 7.99 },
+  { nome: "Criativo", preco: 11.99 },
 ];
 
 export default async function handler(req, res) {
