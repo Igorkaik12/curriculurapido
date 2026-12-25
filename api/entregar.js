@@ -2,37 +2,51 @@ import { redis } from "./_lib/banco.js";
 import { enviarEmail, temEmail } from "./_lib/email.js";
 import { gerarPdf } from "./_lib/pdf.js";
 import { codigoValido, conferirPedido, mascararEmail } from "./_lib/pedidos.js";
+import { enviarWhatsApp, temWhatsApp } from "./_lib/whatsapp.js";
 
-// Envia o currículo por e-mail depois do pagamento. Quem chama:
+// Envia o currículo por e-mail e WhatsApp depois do pagamento. Quem chama:
 // 1) o Mercado Pago, quando o Pix cai (vale mesmo com o site fechado);
 // 2) a página do cliente, assim que ela vê o pagamento.
-// O pagamento é sempre conferido no Mercado Pago, e o e-mail sai uma vez só.
+// O pagamento é sempre conferido no Mercado Pago, e cada envio sai uma vez só.
 export default async function handler(req, res) {
   const codigo = String(req.query?.pedido || "");
   if (!codigoValido(codigo)) return res.status(400).json({ erro: "Pedido inválido." });
 
-  const chave = `email:${codigo}`;
-  let reservado = false;
   try {
     const pedido = await conferirPedido(codigo);
-    if (!pedido?.pago) return res.status(200).json({ email: "aguardando" });
-    if (!temEmail()) return res.status(200).json({ email: "desligado" });
+    if (!pedido?.pago) return res.status(200).json({ email: "aguardando", whatsapp: "aguardando" });
 
-    const para = mascararEmail(pedido.dados.mail.trim());
-    reservado = (await redis("SET", chave, "enviando", "NX", "EX", 90)) === "OK";
-    if (!reservado) {
-      const enviado = (await redis("GET", chave)) === "enviado";
-      // 409 faz o Mercado Pago tentar de novo mais tarde, caso o envio em andamento falhe.
-      return res.status(enviado ? 200 : 409).json({ email: enviado ? "enviado" : "enviando", para });
-    }
+    const [email, whatsapp] = await Promise.all([
+      temEmail()
+        ? umaVez(`email:${codigo}`, async () => enviarEmail(codigo, pedido, await gerarPdf(pedido)))
+        : "desligado",
+      temWhatsApp()
+        ? umaVez(`whatsapp:${codigo}`, () => enviarWhatsApp(codigo, pedido))
+        : "desligado",
+    ]);
 
-    await enviarEmail(codigo, pedido, await gerarPdf(pedido));
-    reservado = false; // já saiu: um erro daqui para baixo não pode liberar um segundo envio
-    await redis("SET", chave, "enviado", "EX", 60 * 60 * 24 * 30);
-    return res.status(200).json({ email: "enviado", para });
+    // Resposta fora do 200 faz o Mercado Pago avisar de novo mais tarde, e o que faltou é reenviado.
+    const estados = [email, whatsapp];
+    const http = estados.includes("falhou") ? 502 : estados.includes("enviando") ? 409 : 200;
+    return res.status(http).json({ email, whatsapp, para: mascararEmail(pedido.dados.mail.trim()) });
   } catch (e) {
     console.error("Falha na entrega:", e?.message);
-    if (reservado) await redis("DEL", chave).catch(() => {});
-    return res.status(502).json({ email: "falhou" });
+    return res.status(502).json({ email: "falhou", whatsapp: "falhou" });
   }
+}
+
+// Reserva o envio no banco para que duas chamadas ao mesmo tempo não mandem em dobro.
+async function umaVez(chave, enviar) {
+  if ((await redis("SET", chave, "enviando", "NX", "EX", 90)) !== "OK") {
+    return (await redis("GET", chave)) === "enviado" ? "enviado" : "enviando";
+  }
+  try {
+    await enviar();
+  } catch (e) {
+    console.error(`Falha em ${chave.split(":")[0]}:`, e?.message);
+    await redis("DEL", chave);
+    return "falhou";
+  }
+  await redis("SET", chave, "enviado", "EX", 60 * 60 * 24 * 30);
+  return "enviado";
 }
