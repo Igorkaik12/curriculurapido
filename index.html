@@ -219,7 +219,7 @@ body[data-tela=form] #criar{display:grid;grid-template-columns:minmax(0,1fr) 400
 @media print{body{padding:0!important}#barra{display:none!important}}
 @media(max-width:899px){body[data-tela=inicio] footer{padding-bottom:calc(166px + env(safe-area-inset-bottom))}body[data-tela=modelos] footer{padding-bottom:calc(130px + env(safe-area-inset-bottom))}}
 footer .lnk{line-height:2.2;white-space:nowrap}dialog ul{padding-left:20px;margin:8px 0}dialog li{margin:6px 0}dialog p,dialog li{line-height:1.6}
-#instalar{width:auto;margin:14px auto}#instalar[hidden],#appi[hidden]{display:none}#app ol{padding-left:22px;margin:14px 0 20px}#app li{margin:10px 0;line-height:1.55}#app .acts{margin:0}#app a.btn{text-decoration:none}
+#instalar{width:auto;margin:14px auto}#instalar[hidden]{display:none}
 </style></head><body data-tela="inicio">
 <header><a href="#" id="casa" class="logo" style="display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none"><svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id='lg' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#0b4fe0'/><stop offset='1' stop-color='#0a3aa8'/></linearGradient></defs><rect width='64' height='64' rx='15' fill='url(#lg)'/><path d='M17 11h21l11 11v31H17z' fill='#fff'/><path d='M38 11v11h11z' fill='#bcd0fa'/><path d='M36 24 24 39h8l-3 11 13-17h-8z' fill='#0b4fe0'/></svg><div>Currículo <span>Rápido</span></div></a></header><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="izap" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></symbol></svg>
 <main>
@@ -307,7 +307,6 @@ footer .lnk{line-height:2.2;white-space:nowrap}dialog ul{padding-left:20px;margi
 </main>
 <a id="boia" class="zajuda" href="https://wa.me/5594992112600?text=Oi%21%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20curr%C3%ADculo%20do%20site." target="_blank" rel="noopener" aria-label="Tirar dúvidas pelo WhatsApp"><span>Dúvidas?</span><i><svg class="zi" viewBox="0 0 24 24" aria-hidden="true"><use href="#izap"/></svg></i></a>
 <div id="barra"><div><p class="so-mod"><span id="bn"></span><b id="bp"></b></p><button type="button" class="btn xl so-mod" id="segue">Quero este</button><button type="button" class="btn xl so-ini comecar">Fazer meu currículo agora</button></div></div>
-<dialog id="app" aria-labelledby="appt"><h2 id="appt">Baixar o app no celular</h2><p id="appd"></p><ol id="appp"></ol><p class="acts"><button type="button" class="btn o" id="appf">Fechar</button><a class="btn" id="appi" hidden>Abrir no Chrome</a></p></dialog>
 <dialog id="grande" aria-label="Modelo em tamanho grande"><div id="gcv"></div><div class="fecha acts"><button type="button" class="btn o" id="gfecha">Fechar</button><button type="button" class="btn" id="gquero">Quero este</button></div></dialog>
 <div id="printarea"></div>
 <footer>Currículo Rápido · Igor Kaik dos Santos<br>Pará, Brasil · Suporte: <a href="https://wa.me/5594992112600">(94) 99211-2600</a><br>
@@ -535,22 +534,11 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if
 
 // Instalar como aplicativo: o botão só aparece quando o navegador permite.
 let convite=null;
-// Baixar o app: no celular o botão aparece sempre. Se o navegador não instala sozinho, mostra o passo a passo.
-const UA=navigator.userAgent,iOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),droid=/Android/i.test(UA),dentro=/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|TikTok|BytedanceWebview|Line\/|; wv\)/i.test(UA),jaApp=navigator.standalone||matchMedia("(display-mode:standalone)").matches;
-$("instalar").hidden=jaApp||!(iOS||droid);
-const instala=async()=>{const c=convite;convite=null;if($("app").open)$("app").close();c.prompt();await c.userChoice};
-function ajudaApp(){const p=dentro?(iOS?["Toque nos <b>três pontinhos</b> no canto da tela.","Escolha <b>Abrir no navegador</b> (ou <b>Abrir no Safari</b>).","Quando o site abrir, desça até o fim e toque de novo em <b>Baixar o app no celular</b>."]:["Toque em <b>Abrir no Chrome</b> aqui embaixo.","Se não abrir, toque nos <b>três pontinhos</b> no canto da tela e escolha <b>Abrir no navegador</b>.","No Chrome, toque de novo em <b>Baixar o app no celular</b>, no fim da página."])
-:iOS?["Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos.","Desça a lista e toque em <b>Adicionar à Tela de Início</b>.","Toque em <b>Adicionar</b>. Pronto, o ícone fica junto com os seus aplicativos."]
-:/SamsungBrowser/i.test(UA)?["Toque no <b>menu de três risquinhos</b>, no canto de baixo.","Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>.","Confirme em <b>Adicionar</b>."]
-:["Toque nos <b>três pontinhos</b> no canto de cima do navegador.","Toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.","Confirme em <b>Instalar</b>. Pronto, o ícone fica junto com os seus aplicativos."];
-$("appd").textContent=dentro?"Você abriu o site por dentro de outro aplicativo, e por aqui o celular não deixa instalar.":"É grátis e leva poucos segundos:";$("appp").innerHTML=p.map(x=>`<li>${x}</li>`).join("");
-const b=$("appi");b.hidden=!(dentro&&droid);if(!b.hidden)b.href="intent://"+location.host+"/?app=1#Intent;scheme=https;package=com.android.chrome;end";
-if(!$("app").open)op("app")}
-$("appf").onclick=()=>$("app").close();
+// Baixar o app: no celular o botão aparece sempre. Sem o convite do navegador, leva para /baixar, que tem o passo a passo.
+$("instalar").hidden=navigator.standalone||matchMedia("(display-mode:standalone)").matches||!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();convite=e;$("instalar").hidden=false});
-addEventListener("appinstalled",()=>{convite=null;$("instalar").hidden=true;if($("app").open)$("app").close()});
-$("instalar").onclick=()=>convite?instala():ajudaApp();
-if(/[?&]app=1/.test(location.search)&&!jaApp)setTimeout(()=>$("instalar").scrollIntoView({block:"center"}),500);
+addEventListener("appinstalled",()=>{convite=null;$("instalar").hidden=true});
+$("instalar").onclick=async()=>{if(!convite){location.href="/baixar";return}const c=convite;convite=null;c.prompt();await c.userChoice};
 
 // Telas: -1 início, 0 a 4 perguntas, 5 modelos, 6 pagamento. O botão voltar do celular volta uma tela.
 const steps=[...document.querySelectorAll(".step")];let passo=-1,pixAberto=false;

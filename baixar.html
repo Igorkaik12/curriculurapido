@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Baixe o app Currículo Rápido</title>
+<meta name="description" content="Faça seu currículo profissional em 5 minutos pelo celular. Baixe grátis.">
+<meta property="og:title" content="Baixe o app Currículo Rápido"><meta property="og:description" content="Faça seu currículo profissional em 5 minutos pelo celular. Baixe grátis."><meta property="og:image" content="https://curriculorapido.app.br/icone-512.png"><meta property="og:url" content="https://curriculorapido.app.br/baixar"><meta property="og:type" content="website">
+<meta name="theme-color" content="#0b4fe0"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Currículo Rápido">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/svg+xml" sizes="any" href="/icone.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--b:#0b4fe0;--bd:#0a3aa8;--bg:#f6f8fc;--t:#12182b;--m:#5b6477;--l:#dfe5f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:36px 20px calc(40px + env(safe-area-inset-bottom))}
+.topo{display:flex;align-items:center;gap:16px;margin-bottom:22px}.topo img{width:76px;height:76px;border-radius:18px;flex:none}
+h1{font-size:25px;line-height:1.2;margin:0 0 4px;letter-spacing:-.4px}.topo p{margin:0;color:var(--m);font-size:15px}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--b);color:#fff;font-family:inherit;font-weight:700;font-size:18px;line-height:1.3;padding:18px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:hover{background:var(--bd)}.btn:focus-visible,a:focus-visible{outline:3px solid #8fb3ff;outline-offset:3px}.btn.o{background:#fff;color:var(--b);border:1.5px solid var(--b);font-size:16px;padding:14px;margin-top:10px}
+.btn[disabled]{cursor:default;background:linear-gradient(90deg,var(--bd) var(--p,0%),#5d83d9 var(--p,0%))}
+[hidden]{display:none!important}#aviso{color:var(--m);font-size:15px;margin:12px 2px 0}
+section{background:#fff;border:1px solid var(--l);border-radius:16px;padding:20px;margin-top:22px}h2{font-size:17px;margin:0 0 6px}
+ol{margin:0;padding-left:22px}li{margin:12px 0;padding-left:4px}.fim{text-align:center;margin-top:26px}.fim a{color:var(--b);font-weight:600}
+</style></head><body><main>
+<div class="topo"><img src="/icone-192.png" alt="" width="76" height="76"><div><h1>Currículo Rápido</h1><p>Seu currículo pronto em 5 minutos</p></div></div>
+<button type="button" class="btn" id="ir" hidden>Baixar agora</button>
+<button type="button" class="btn o" id="copia" hidden>Copiar link</button>
+<p id="aviso" role="status" hidden></p>
+<section id="passos"><h2 id="pt"></h2><ol id="pl"></ol></section>
+<p class="fim"><a href="/">Usar sem baixar</a></p>
+</main>
+<script>
+const $=i=>document.getElementById(i),UA=navigator.userAgent,iOS=/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),droid=/Android/i.test(UA),
+dentro=/Instagram|FBAN|FBAV|FB_IAB|Messenger|musical_ly|TikTok|BytedanceWebview|Line\/|; wv\)/i.test(UA),LINK=location.origin+"/baixar";
+let convite=null,relogio=0;
+if(navigator.standalone||matchMedia("(display-mode:standalone)").matches)location.replace("/");
+const passos=(t,p)=>{$("pt").textContent=t;$("pl").innerHTML=p.map(x=>`<li>${x}</li>`).join("");$("passos").hidden=!p.length};
+const aviso=t=>{$("aviso").textContent=t;$("aviso").hidden=!t};
+const MENU=["Toque nos <b>três pontinhos</b> no canto de cima da tela.","Se aparecer <b>Abrir no Chrome</b>, toque nele e volte ao passo 1.","Toque em <b>Adicionar à tela inicial</b> ou <b>Instalar app</b>.","Confirme em <b>Instalar</b>. O ícone fica junto com os seus aplicativos."];
+function pronto(){clearInterval(relogio);const b=$("ir");b.hidden=false;b.disabled=false;b.textContent="Instalar agora";aviso("Tudo certo. Toque no botão para instalar.")}
+function espera(){const b=$("ir"),ini=Date.now(),T=35;b.disabled=true;b.textContent="Preparando o app...";aviso("Fique nesta tela. O Chrome leva cerca de 30 segundos para liberar a instalação.");
+clearInterval(relogio);relogio=setInterval(()=>{const s=(Date.now()-ini)/1000;b.style.setProperty("--p",Math.min(100,s/T*100)+"%");if(s>=T){clearInterval(relogio);b.hidden=true;aviso("O navegador não liberou o botão. Instale pelo menu, é rápido:");$("passos").scrollIntoView({block:"nearest"})}},300)}
+if(dentro){$("copia").hidden=false;
+ if(iOS)passos("Abra no Safari para baixar",["Toque nos <b>três pontinhos</b> no canto da tela.","Escolha <b>Abrir no navegador</b> ou <b>Abrir no Safari</b>.","Siga os passos que aparecem lá. Se não achar essa opção, copie o link e cole no Safari."]);
+ else{$("ir").hidden=false;$("ir").textContent="Abrir no Chrome";passos("Se o Chrome não abrir",["Toque nos <b>três pontinhos</b> no canto da tela.","Escolha <b>Abrir no navegador</b>.","Se não achar essa opção, copie o link e cole no Chrome."])}}
+else if(iOS)passos("Como baixar no iPhone",["Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos.","Desça a lista e toque em <b>Adicionar à Tela de Início</b>.","Toque em <b>Adicionar</b>. O ícone fica junto com os seus aplicativos."]);
+else if(/SamsungBrowser/i.test(UA))passos("Como baixar no seu Samsung",["Toque no <b>menu de três risquinhos</b>, no canto de baixo.","Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>.","Confirme em <b>Adicionar</b>."]);
+else if(droid){$("ir").hidden=false;passos("Ou instale pelo menu, sem esperar",MENU)}
+else{$("copia").hidden=false;passos("Abra no celular",["Copie o link e mande para o seu celular.","Abra o link no celular e siga os passos."])}
+$("ir").onclick=async()=>{if(convite){const c=convite;convite=null;c.prompt();const r=await c.userChoice;if(r.outcome!=="accepted"){$("ir").hidden=true;aviso("Se mudar de ideia, instale pelo menu:")}return}
+ if(dentro){const f=document.createElement("iframe");f.hidden=true;f.src="intent://"+location.host+"/baixar#Intent;scheme=https;package=com.android.chrome;end";document.body.appendChild(f);aviso("Abrindo o Chrome... Se nada acontecer, siga os passos abaixo.");return}
+ espera()};
+$("copia").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(LINK);ok=true}catch(e){const t=document.createElement("textarea");t.value=LINK;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(e){}t.remove()}$("copia").textContent=ok?"Link copiado":LINK.replace("https://","")};
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();if(dentro)return;convite=e;pronto()});
+addEventListener("appinstalled",()=>{clearInterval(relogio);$("ir").hidden=true;$("copia").hidden=true;passos("",[]);aviso("Pronto! O app está sendo colocado na tela do seu celular. Procure o ícone do Currículo Rápido junto com os seus aplicativos.")});
+</script></body></html>
