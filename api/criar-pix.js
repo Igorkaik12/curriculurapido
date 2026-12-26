@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { temBanco } from "./_lib/banco.js";
-import { limparDados, salvarPedido, siteUrl } from "./_lib/pedidos.js";
+import { limparCarta, limparDados, salvarPedido, siteUrl } from "./_lib/pedidos.js";
 
 // Preço de cada modelo. A posição é o número do modelo no pedido: não mude a ordem, só some no fim.
 // Para mudar um valor, altere aqui E também no index.html (lista T).
@@ -15,12 +15,28 @@ const MODELOS = [
   { nome: "Criativo", preco: 11.99 },
 ];
 
+// Carta de apresentação: sozinha, ou somada ao preço do currículo (combo).
+// Para mudar, altere aqui E também no index.html (PCT e PCOMB).
+const CARTA = 7.99;
+const CARTA_JUNTO = 5;
+
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido." });
   try {
-    const { modelo, dados: recebidos, cpf, aceite } = req.body || {};
-    const item = MODELOS[Number(modelo)];
-    if (!item) return res.status(400).json({ erro: "Modelo inválido." });
+    const { modelo, carta: cartaRecebida, dados: recebidos, cpf, aceite } = req.body || {};
+    const carta = cartaRecebida ? limparCarta(cartaRecebida) : null;
+    if (cartaRecebida && !carta) return res.status(400).json({ erro: "Confira a vaga e o texto da carta." });
+
+    // modelo null = só a carta. Currículo com carta = combo.
+    const soCarta = modelo === null && carta !== null;
+    const curriculo = Number.isInteger(modelo) ? MODELOS[modelo] : undefined;
+    if (!soCarta && !curriculo) return res.status(400).json({ erro: "Modelo inválido." });
+    const item = soCarta
+      ? { nome: "Carta de apresentação", preco: CARTA }
+      : {
+          nome: carta ? `${curriculo.nome} + Carta` : curriculo.nome,
+          preco: Math.round((curriculo.preco + (carta ? CARTA_JUNTO : 0)) * 100) / 100,
+        };
 
     const cpfNum = String(cpf || "").replace(/\D/g, "");
     if (cpfNum.length !== 11) return res.status(400).json({ erro: "CPF inválido." });
@@ -70,7 +86,7 @@ export default async function handler(req, res) {
     if (temBanco()) {
       try {
         await salvarPedido(codigo, {
-          pagamento: id, modelo: Number(modelo), preco: item.preco, dados, pago: false,
+          pagamento: id, modelo: soCarta ? null : modelo, carta, preco: item.preco, dados, pago: false,
           // Prova de que o cliente aceitou os Termos, e quando.
           aceite: aceite === true ? new Date().toISOString() : null,
         });

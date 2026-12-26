@@ -1,10 +1,10 @@
 import { redis } from "./_lib/banco.js";
 import { enviarEmail, temEmail } from "./_lib/email.js";
-import { gerarPdf } from "./_lib/pdf.js";
-import { codigoValido, conferirPedido, mascararEmail } from "./_lib/pedidos.js";
+import { gerarPdfs } from "./_lib/pdf.js";
+import { codigoValido, conferirPedido, documentos, mascararEmail } from "./_lib/pedidos.js";
 import { enviarWhatsApp, temWhatsApp } from "./_lib/whatsapp.js";
 
-// Envia o currículo por e-mail e WhatsApp depois do pagamento. Quem chama:
+// Envia a compra (currículo, carta ou os dois) por e-mail e WhatsApp depois do pagamento. Quem chama:
 // 1) o Mercado Pago, quando o Pix cai (vale mesmo com o site fechado);
 // 2) a página do cliente, assim que ela vê o pagamento.
 // O pagamento é sempre conferido no Mercado Pago, e cada envio sai uma vez só.
@@ -18,7 +18,7 @@ export default async function handler(req, res) {
 
     const [email, whatsapp] = await Promise.all([
       temEmail()
-        ? umaVez(`email:${codigo}`, async () => enviarEmail(codigo, pedido, await gerarPdf(pedido)))
+        ? umaVez(`email:${codigo}`, async () => enviarEmail(codigo, pedido, await gerarPdfs(pedido, documentos(pedido))))
         : "desligado",
       temWhatsApp()
         ? umaVez(`whatsapp:${codigo}`, () => enviarWhatsApp(codigo, pedido))
