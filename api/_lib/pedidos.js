@@ -1,4 +1,5 @@
 import { redis } from "./banco.js";
+import { ativarPasse } from "./passe.js";
 
 const DIA = 60 * 60 * 24;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
@@ -14,7 +15,7 @@ const CAMPOS = {
   nome: 120, cid: 120, bai: 120, tel: 20, mail: 160, obj: 3000, exp: 8000, lnk: 200,
   ida: 3, cnh: 60, for: 4000, cur: 4000, hab: 2000, idi: 400, adc: 2000,
 };
-const FOTO = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+export const FOTO = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
 
 export function limparDados(dados) {
   const limpo = {};
@@ -41,6 +42,9 @@ export const documentos = (pedido) => [
   ...(pedido.modelo === null ? [] : ["curriculo"]),
   ...(pedido.carta ? ["carta"] : []),
 ];
+
+// Para onde vai o e-mail: no uso do passe, sempre para o dono dele.
+export const emailDe = (pedido) => (pedido.entrega || pedido.dados.mail).trim();
 
 // Como chamar a compra nos textos.
 export function compra(pedido) {
@@ -74,6 +78,9 @@ export async function conferirPedido(codigo) {
     p.external_reference === codigo &&
     Number(p.transaction_amount) >= pedido.preco;
   if (!pago) return pedido;
+
+  // Se falhar aqui, o pedido continua pendente e a próxima conferência tenta de novo.
+  if (pedido.passe) await ativarPasse(codigo, pedido);
 
   pedido.pago = true;
   await salvarPedido(codigo, pedido);
