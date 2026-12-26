@@ -530,7 +530,7 @@ document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if
 // Instalar como aplicativo: o botão só aparece quando o navegador permite.
 let convite=null;
 // Baixar o app: no celular o botão aparece sempre. Sem o convite do navegador, leva para /baixar, que tem o passo a passo.
-$("instalar").hidden=navigator.standalone||matchMedia("(display-mode:standalone)").matches||!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+$("instalar").hidden=navigator.standalone||matchMedia("(display-mode:standalone)").matches||!/Android/i.test(navigator.userAgent);
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();convite=e;$("instalar").hidden=false});
 addEventListener("appinstalled",()=>{convite=null;$("instalar").hidden=true});
 $("instalar").onclick=async()=>{if(!convite){location.href="/baixar";return}const c=convite;convite=null;c.prompt();await c.userChoice};

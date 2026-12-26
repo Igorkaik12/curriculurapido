@@ -17,12 +17,14 @@ h1{font-size:25px;line-height:1.2;margin:0 0 4px;letter-spacing:-.4px}.topo p{ma
 .btn[disabled]{cursor:default;background:linear-gradient(90deg,var(--bd) var(--p,0%),#5d83d9 var(--p,0%))}
 [hidden]{display:none!important}#aviso{color:var(--m);font-size:15px;margin:12px 2px 0}
 section{background:#fff;border:1px solid var(--l);border-radius:16px;padding:20px;margin-top:22px}h2{font-size:17px;margin:0 0 6px}
+details{background:#fff;border:1px solid var(--l);border-radius:16px;padding:16px 20px;margin-top:22px}summary{font-weight:700;font-size:16px;color:var(--b);cursor:pointer}details ol{margin-top:8px}.cp{width:20px;height:20px;vertical-align:-4px;color:var(--b)}
 ol{margin:0;padding-left:22px}li{margin:12px 0;padding-left:4px}.fim{text-align:center;margin-top:26px}.fim a{color:var(--b);font-weight:600}
 </style></head><body><main>
 <div class="topo"><img src="/icone-192.png" alt="" width="76" height="76"><div><h1>Currículo Rápido</h1><p>Seu currículo pronto em 5 minutos</p></div></div>
 <button type="button" class="btn" id="ir" hidden>Baixar agora</button>
 <button type="button" class="btn o" id="copia" hidden>Copiar link</button>
 <p id="aviso" role="status" hidden></p>
+<details id="icone" hidden><summary>Quero o ícone na tela do iPhone</summary><ol id="il"></ol></details>
 <section id="passos"><h2 id="pt"></h2><ol id="pl"></ol></section>
 <p class="fim"><a href="/">Usar sem baixar</a></p>
 </main>
@@ -37,14 +39,15 @@ const MENU=["Toque nos <b>três pontinhos</b> no canto de cima da tela.","Se apa
 function pronto(){clearInterval(relogio);const b=$("ir");b.hidden=false;b.disabled=false;b.textContent="Instalar agora";aviso("Tudo certo. Toque no botão para instalar.")}
 function espera(){const b=$("ir"),ini=Date.now(),T=35;b.disabled=true;b.textContent="Preparando o app...";aviso("Fique nesta tela. O Chrome leva cerca de 30 segundos para liberar a instalação.");
 clearInterval(relogio);relogio=setInterval(()=>{const s=(Date.now()-ini)/1000;b.style.setProperty("--p",Math.min(100,s/T*100)+"%");if(s>=T){clearInterval(relogio);b.hidden=true;aviso("O navegador não liberou o botão. Instale pelo menu, é rápido:");$("passos").scrollIntoView({block:"nearest"})}},300)}
-if(dentro){$("copia").hidden=false;
- if(iOS)passos("Abra no Safari para baixar",["Toque nos <b>três pontinhos</b> no canto da tela.","Escolha <b>Abrir no navegador</b> ou <b>Abrir no Safari</b>.","Siga os passos que aparecem lá. Se não achar essa opção, copie o link e cole no Safari."]);
- else{$("ir").hidden=false;$("ir").textContent="Abrir no Chrome";passos("Se o Chrome não abrir",["Toque nos <b>três pontinhos</b> no canto da tela.","Escolha <b>Abrir no navegador</b>.","Se não achar essa opção, copie o link e cole no Chrome."])}}
-else if(iOS)passos("Como baixar no iPhone",["Toque em <b>Compartilhar</b>, o quadrado com a seta para cima. Se ele não aparecer, toque antes nos três pontinhos.","Desça a lista e toque em <b>Adicionar à Tela de Início</b>.","Toque em <b>Adicionar</b>. O ícone fica junto com os seus aplicativos."]);
+const CP='<svg class="cp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10H6v11h12V10h-2M12 15V3M8.5 6.5L12 3l3.5 3.5"/></svg>';
+if(iOS){// A Apple não deixa um site se instalar com um toque: no iPhone o botão abre o app direto e o ícone é opcional.
+ $("ir").hidden=false;$("ir").textContent="Abrir o app agora";aviso("No iPhone não precisa baixar nada. É só abrir e fazer o seu currículo.");passos("",[]);document.querySelector(".fim").hidden=true;$("icone").hidden=false;
+ $("il").innerHTML=[...(dentro?["Toque nos <b>três pontinhos</b> no canto da tela e escolha <b>Abrir no navegador</b> ou <b>Abrir no Safari</b>."]:[]),`Toque em ${CP} <b>Compartilhar</b>. Se ele não aparecer, toque antes nos três pontinhos.`,"Role a lista para baixo e toque em <b>Adicionar à Tela de Início</b>. Não é a opção de arquivos.","Toque em <b>Adicionar</b>."].map(x=>`<li>${x}</li>`).join("")}
+else if(dentro){$("copia").hidden=false;$("ir").hidden=false;$("ir").textContent="Abrir no Chrome";passos("Se o Chrome não abrir",["Toque nos <b>três pontinhos</b> no canto da tela.","Escolha <b>Abrir no navegador</b>.","Se não achar essa opção, copie o link e cole no Chrome."])}
 else if(/SamsungBrowser/i.test(UA))passos("Como baixar no seu Samsung",["Toque no <b>menu de três risquinhos</b>, no canto de baixo.","Toque em <b>Adicionar página a</b> e depois em <b>Tela inicial</b>.","Confirme em <b>Adicionar</b>."]);
 else if(droid){$("ir").hidden=false;passos("Ou instale pelo menu, sem esperar",MENU)}
 else{$("copia").hidden=false;passos("Abra no celular",["Copie o link e mande para o seu celular.","Abra o link no celular e siga os passos."])}
-$("ir").onclick=async()=>{if(convite){const c=convite;convite=null;c.prompt();const r=await c.userChoice;if(r.outcome!=="accepted"){$("ir").hidden=true;aviso("Se mudar de ideia, instale pelo menu:")}return}
+$("ir").onclick=async()=>{if(iOS){location.href="/";return}if(convite){const c=convite;convite=null;c.prompt();const r=await c.userChoice;if(r.outcome!=="accepted"){$("ir").hidden=true;aviso("Se mudar de ideia, instale pelo menu:")}return}
  if(dentro){const f=document.createElement("iframe");f.hidden=true;f.src="intent://"+location.host+"/baixar#Intent;scheme=https;package=com.android.chrome;end";document.body.appendChild(f);aviso("Abrindo o Chrome... Se nada acontecer, siga os passos abaixo.");return}
  espera()};
 $("copia").onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(LINK);ok=true}catch(e){const t=document.createElement("textarea");t.value=LINK;document.body.appendChild(t);t.select();try{ok=document.execCommand("copy")}catch(e){}t.remove()}$("copia").textContent=ok?"Link copiado":LINK.replace("https://","")};
