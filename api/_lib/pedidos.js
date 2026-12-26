@@ -26,6 +26,31 @@ export function limparDados(dados) {
   return limpo;
 }
 
+// Carta: m = visual (0 a 2). Sem vaga ou sem texto, não há carta.
+export function limparCarta(c) {
+  const texto = (v, max) => String(v ?? "").trim().slice(0, max);
+  const carta = {
+    m: Number(c?.m), vaga: texto(c?.vaga, 80), emp: texto(c?.emp, 80),
+    txt: texto(c?.txt, 1800), data: texto(c?.data, 40),
+  };
+  return [0, 1, 2].includes(carta.m) && carta.vaga && carta.txt ? carta : null;
+}
+
+// Quais PDFs o pedido tem. Pedidos antigos não têm o campo carta.
+export const documentos = (pedido) => [
+  ...(pedido.modelo === null ? [] : ["curriculo"]),
+  ...(pedido.carta ? ["carta"] : []),
+];
+
+// Como chamar a compra nos textos.
+export function compra(pedido) {
+  const docs = documentos(pedido);
+  if (docs.length > 1) return { nome: "seu currículo e sua carta", pronto: "estão prontos", anexo: "estão em anexo" };
+  return docs[0] === "carta"
+    ? { nome: "sua carta de apresentação", pronto: "está pronta", anexo: "está em anexo" }
+    : { nome: "seu currículo", pronto: "está pronto", anexo: "está em anexo" };
+}
+
 export const salvarPedido = (codigo, pedido) =>
   redis("SET", `pedido:${codigo}`, JSON.stringify(pedido), "EX", pedido.pago ? 30 * DIA : 2 * DIA);
 
@@ -55,7 +80,8 @@ export async function conferirPedido(codigo) {
   return pedido;
 }
 
-export const linkPdf = (codigo) => `${siteUrl()}/api/pdf?pedido=${codigo}`;
+export const linkPdf = (codigo, doc) =>
+  `${siteUrl()}/api/pdf?pedido=${codigo}${doc === "carta" ? "&doc=carta" : ""}`;
 
 export function numeroWhatsApp(tel) {
   return `55${tel.replace(/\D/g, "")}`;
@@ -64,12 +90,16 @@ export function numeroWhatsApp(tel) {
 // Abre a conversa do cliente com a loja, com o link do PDF já escrito. Ele só toca em enviar.
 const LOJA = "5594992112600";
 
-export function linkWhatsApp(codigo) {
-  const texto = `Oi! Comprei meu currículo no site Currículo Rápido. Meu PDF: ${linkPdf(codigo)}`;
+export function linkWhatsApp(codigo, pedido = {}) {
+  const docs = documentos(pedido);
+  const texto =
+    docs.length > 1
+      ? `Oi! Comprei no site Currículo Rápido. Meu currículo: ${linkPdf(codigo)} Minha carta: ${linkPdf(codigo, "carta")}`
+      : `Oi! Comprei ${docs[0] === "carta" ? "minha carta" : "meu currículo"} no site Currículo Rápido. Meu PDF: ${linkPdf(codigo)}`;
   return `https://wa.me/${LOJA}?text=${encodeURIComponent(texto)}`;
 }
 
 export const mascararEmail = (mail) => mail.replace(/^(.{1,2})[^@]*(@.+)$/, "$1***$2");
 
-export const nomeArquivo = (nome) =>
-  `Curriculo ${nome.normalize("NFD").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim() || "Rapido"}.pdf`;
+export const nomeArquivo = (nome, doc) =>
+  `${doc === "carta" ? "Carta" : "Curriculo"} ${nome.normalize("NFD").replace(/[^A-Za-z0-9 ]/g, "").replace(/\s+/g, " ").trim() || "Rapido"}.pdf`;
