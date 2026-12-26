@@ -1,7 +1,7 @@
 import { redis } from "./_lib/banco.js";
 import { enviarEmail, temEmail } from "./_lib/email.js";
 import { gerarPdfs } from "./_lib/pdf.js";
-import { codigoValido, conferirPedido, documentos, mascararEmail } from "./_lib/pedidos.js";
+import { codigoValido, conferirPedido, documentos, emailDe, mascararEmail } from "./_lib/pedidos.js";
 import { enviarWhatsApp, temWhatsApp } from "./_lib/whatsapp.js";
 
 // Envia a compra (currículo, carta ou os dois) por e-mail e WhatsApp depois do pagamento. Quem chama:
@@ -28,7 +28,7 @@ export default async function handler(req, res) {
     // Resposta fora do 200 faz o Mercado Pago avisar de novo mais tarde, e o que faltou é reenviado.
     const estados = [email, whatsapp];
     const http = estados.includes("falhou") ? 502 : estados.includes("enviando") ? 409 : 200;
-    return res.status(http).json({ email, whatsapp, para: mascararEmail(pedido.dados.mail.trim()) });
+    return res.status(http).json({ email, whatsapp, para: mascararEmail(emailDe(pedido)) });
   } catch (e) {
     console.error("Falha na entrega:", e?.message);
     return res.status(502).json({ email: "falhou", whatsapp: "falhou" });

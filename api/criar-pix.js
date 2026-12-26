@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { temBanco } from "./_lib/banco.js";
+import { PASSE, sha } from "./_lib/passe.js";
 import { limparCarta, limparDados, salvarPedido, siteUrl } from "./_lib/pedidos.js";
 
 // Preço de cada modelo. A posição é o número do modelo no pedido: não mude a ordem, só some no fim.
@@ -23,7 +24,7 @@ const CARTA_JUNTO = 5;
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "Método não permitido." });
   try {
-    const { modelo, carta: cartaRecebida, dados: recebidos, cpf, aceite } = req.body || {};
+    const { modelo, carta: cartaRecebida, dados: recebidos, cpf, aceite, passe, chave } = req.body || {};
     const carta = cartaRecebida ? limparCarta(cartaRecebida) : null;
     if (cartaRecebida && !carta) return res.status(400).json({ erro: "Confira a vaga e o texto da carta." });
 
@@ -31,7 +32,12 @@ export default async function handler(req, res) {
     const soCarta = modelo === null && carta !== null;
     const curriculo = Number.isInteger(modelo) ? MODELOS[modelo] : undefined;
     if (!soCarta && !curriculo) return res.status(400).json({ erro: "Modelo inválido." });
-    const item = soCarta
+    // O passe precisa do banco e de uma chave que fica só no aparelho de quem compra.
+    if (passe && !temBanco()) return res.status(503).json({ erro: "O passe está fora do ar. Escolha a compra única." });
+    if (passe && !/^[\w-]{43}$/.test(String(chave || ""))) return res.status(400).json({ erro: "Pedido inválido." });
+    const item = passe
+      ? { nome: "Passe de 30 dias", preco: PASSE }
+      : soCarta
       ? { nome: "Carta de apresentação", preco: CARTA }
       : {
           nome: carta ? `${curriculo.nome} + Carta` : curriculo.nome,
@@ -42,6 +48,7 @@ export default async function handler(req, res) {
     if (cpfNum.length !== 11) return res.status(400).json({ erro: "CPF inválido." });
 
     const dados = limparDados(recebidos);
+    if (passe && !/^\S+@\S+\.\S+$/.test(dados.mail.trim())) return res.status(400).json({ erro: "Informe um e-mail válido." });
     const codigo = crypto.randomUUID();
     const partes = (dados.nome || "Cliente").trim().split(/\s+/);
     const mpRes = await fetch("https://api.mercadopago.com/v1/payments", {
@@ -87,12 +94,15 @@ export default async function handler(req, res) {
       try {
         await salvarPedido(codigo, {
           pagamento: id, modelo: soCarta ? null : modelo, carta, preco: item.preco, dados, pago: false,
+          ...(passe && { passe: true, chave: sha(chave) }),
           // Prova de que o cliente aceitou os Termos, e quando.
           aceite: aceite === true ? new Date().toISOString() : null,
         });
         id = codigo;
       } catch (e) {
         console.error("Pedido não foi salvo:", e.message);
+        // Sem o registro não dá para liberar o passe: melhor não cobrar.
+        if (passe) return res.status(502).json({ erro: "Não consegui abrir o passe agora. Tente de novo." });
       }
     }
 
