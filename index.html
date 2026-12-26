@@ -238,7 +238,7 @@ footer .lnk{line-height:2.2;white-space:nowrap}dialog ul{padding-left:20px;margi
 <details><summary>Nunca trabalhei. Serve para mim?</summary><p>Serve. Você pula a parte de experiência e o currículo destaca seus estudos, cursos e habilidades.</p></details>
 <details><summary>Quando recebo o currículo?</summary><p>Assim que o Pix for confirmado, o PDF é enviado para o seu e-mail. Na mesma tela você também pode baixar ou receber no WhatsApp.</p></details>
 <details><summary>E se eu errar alguma informação?</summary><p>Antes de pagar, você vê o currículo e pode voltar para corrigir. Se perceber depois, fale com a gente no WhatsApp (94) 99211-2600.</p></details>
-<details><summary>E se eu me arrepender da compra?</summary><p>Você tem 7 dias para desistir e receber todo o valor de volta. É só pedir em “Cancelar compra”, no fim da página.</p></details></section>
+<details><summary>E se eu me arrepender da compra?</summary><p>Você tem 7 dias para desistir e receber todo o valor de volta. É só chamar no WhatsApp (94) 99211-2600.</p></details></section>
 <section class="final"><button type="button" class="btn xl comecar">Fazer meu currículo agora</button></section>
 </div>
 
@@ -309,7 +309,7 @@ footer .lnk{line-height:2.2;white-space:nowrap}dialog ul{padding-left:20px;margi
 <dialog id="grande" aria-label="Modelo em tamanho grande"><div id="gcv"></div><div class="fecha acts"><button type="button" class="btn o" id="gfecha">Fechar</button><button type="button" class="btn" id="gquero">Quero este</button></div></dialog>
 <div id="printarea"></div>
 <footer>Currículo Rápido · Igor Kaik dos Santos<br>Pará, Brasil · Suporte: <a href="https://wa.me/5594992112600">(94) 99211-2600</a><br>
-<button type="button" class="btn o" id="instalar" hidden style="width:auto;margin:14px auto">Instalar no meu celular</button><br><button type="button" class="lnk" onclick="op('priv')">Política de Privacidade</button> · <button type="button" class="lnk" onclick="op('term')">Termos de Uso</button> · <a href="#cancelar" class="lnk">Cancelar compra</a><span class="ident"></span></footer>
+<button type="button" class="btn o" id="instalar" hidden style="width:auto;margin:14px auto">Instalar no meu celular</button><br><button type="button" class="lnk" onclick="op('priv')">Política de Privacidade</button> · <button type="button" class="lnk" onclick="op('term')">Termos de Uso</button><span class="ident"></span></footer>
 
 <dialog id="priv"><h2>Política de Privacidade</h2><p><small>Última atualização: 25 de dezembro de 2026</small></p>
 <h3>1. Quem cuida dos seus dados</h3><p>O Currículo Rápido é operado por Igor Kaik dos Santos, pessoa física, no Pará, que é o responsável pelos seus dados (controlador).<span class="ident"></span> Para falar sobre seus dados, chame no WhatsApp (94) 99211-2600 ou responda ao e-mail em que você recebeu o currículo.</p>
@@ -630,6 +630,5 @@ const LOJA={documento:"",endereco:"",email:""};
 document.querySelectorAll(".ident").forEach(e=>{const t=[LOJA.documento,LOJA.endereco,LOJA.email].filter(Boolean).join(" · ");if(t){e.textContent=(e.closest("footer")?"":" ")+t+(e.closest("footer")?"":".");if(e.closest("footer"))e.style.display="block"}});
 // Links diretos: /#termos, /#privacidade e /#cancelar
 function abreLink(h){const d={"#termos":"term","#privacidade":"priv","#cancelar":"term"}[h];if(!d)return;if(!$(d).open)op(d);if(h==="#cancelar")$("cancelar").scrollIntoView();else $(d).scrollTop=0}
-document.querySelectorAll('footer a[href="#cancelar"]').forEach(a=>a.onclick=e=>{e.preventDefault();abreLink("#cancelar")});
 abreLink(HASH0);
 </script></body></html>
